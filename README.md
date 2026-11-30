@@ -231,7 +231,7 @@ Main Flow:
 6. The application displays the updated totals alongside the user's daily nutritional goals.
 
 
-Use Case 3 – Set and Monitor Nutritional Goals; user establishes nutritional targets and monitors their progress.\
+ANISHA- Use Case 3 – Set and Monitor Nutritional Goals; user establishes nutritional targets and monitors their progress.\
 User Story – I want to establish daily nutritional goals so that I can compare my actual food intake against my personal targets.
 
 Main Flow:
