@@ -2,6 +2,8 @@
 
 ## RICHARD: Recipe Creator and Nutrition Tracker
 
+https://github.com/CSC207-2026F-UofT/ca-login/tree/main/src 
+
 External API: USDA Food Data Central API (https://fdc.nal.usda.gov/api-guide/)
 
 The application will focus on three main functionalities:
