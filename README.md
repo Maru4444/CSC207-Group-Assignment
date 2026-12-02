@@ -14,13 +14,12 @@ EBUKA- Use Case 1 – Create a Recipe; User creates and saves a recipe containin
 User Story – Create and Manage Recipes, Search Ingredients and Calculate Nutrition
 
 Main Flow:
-1. User navigates to the daily nutrition tracker.
-2. User selects a meal category (breakfast, lunch, dinner, or snack).
-3. User chooses a saved recipe or searches for an individual food item.
-4. User specifies the quantity or number of servings consumed.
-5. Application retrieves the nutritional information if necessary and calculates the nutritional values based on the consumed quantity.
-6. Application adds the food item to the selected meal category.
-7. Application displays the updated totals alongside the user's daily nutritional goals.
+1. User navigates to the recipe creation section.
+2. User enters a recipe title, serving size, and preparation instructions.
+3. User searches for and selects ingredients, specifying the quantity and unit for each.
+4. (API call) Application retrieves the nutritional information for each ingredient and calculates the total and per-serving nutritional values for the recipe.
+5. User reviews the recipe details and chooses to save the recipe.
+6. Application validates and saves the recipe to the user's saved recipes.
 
 
 Use Case 2 – Track Daily Nutrition; User logs a meal and views their accumulated daily nutritional intake.\
