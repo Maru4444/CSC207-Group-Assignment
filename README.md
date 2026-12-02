@@ -23,7 +23,7 @@ Main Flow:
 7. Application displays the updated totals alongside the user's daily nutritional goals.
 
 
-Use Case 2 – Track Daily Nutrition; User logs a meal and views their accumulated daily nutritional intake.\
+EBUKA- Use Case 2 – Track Daily Nutrition; User logs a meal and views their accumulated daily nutritional intake.\
 User Story – Track nutrition over time in order to monitor progress and maintain consistency
 
 Main Flow:
