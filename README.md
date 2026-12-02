@@ -10,7 +10,7 @@ The application will focus on three main functionalities:
 3. Nutrition Tracking: Log meals and monitor daily nutrition against customizable nutrition goals.
 
 ## Use Cases
-Use Case 1 – Create a Recipe; User creates and saves a recipe containing ingredients and preparation instructions.\
+EBUKA- Use Case 1 – Create a Recipe; User creates and saves a recipe containing ingredients and preparation instructions.\
 User Story – Create and Manage Recipes, Search Ingredients and Calculate Nutrition
 
 Main Flow:
@@ -23,7 +23,7 @@ Main Flow:
 7. Application displays the updated totals alongside the user's daily nutritional goals.
 
 
-EBUKA- Use Case 2 – Track Daily Nutrition; User logs a meal and views their accumulated daily nutritional intake.\
+Use Case 2 – Track Daily Nutrition; User logs a meal and views their accumulated daily nutritional intake.\
 User Story – Track nutrition over time in order to monitor progress and maintain consistency
 
 Main Flow:
