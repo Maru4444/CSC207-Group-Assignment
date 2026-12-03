@@ -3,7 +3,11 @@ package interface_adapter.nutritional_goals_monitor;
 import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorOutputBoundary;
 import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorOutputData;
 
+/**
+ * The Presenter for the Nutritional Goals Monitor Case.
+ */
 public class NutritionalGoalsMonitorPresenter implements NutritionalGoalsMonitorOutputBoundary {
+
   private final NutritionalGoalsMonitorViewModel viewModel;
 
   public NutritionalGoalsMonitorPresenter(NutritionalGoalsMonitorViewModel viewModel) {
@@ -11,7 +15,7 @@ public class NutritionalGoalsMonitorPresenter implements NutritionalGoalsMonitor
   }
 
   @Override
-  public void prepareSuccessView(nutritional_goals_monitorOutputData outputData) {
+  public void prepareSuccessView(NutritionalGoalsMonitorOutputData outputData) {
     NutritionalGoalsMonitorState state = viewModel.getState();
     state.setTargetCalories(outputData.getGoals().getTargetCalories());
     state.setTargetProtein(outputData.getGoals().getTargetProtein());
