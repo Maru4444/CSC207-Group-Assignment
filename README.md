@@ -66,16 +66,16 @@ Represents a recipe created and saved by a user.
 Entity 3 - RecipeManager
 Handles recipe creation, editing, and deletion.
 
-Entity 3 – Ingredient
+Entity 4 – Ingredient
 Represents an individual food item included in a recipe or food log.
 
-Entity 4 – NutritionInfo
+Entity 5 – NutritionInfo
 Represents the nutritional composition of a food item, recipe, or meal.
 
-Entity 5 – FoodLog
+Entity 6 – FoodLog
 Represents a user's recorded food consumption for a particular day.
 
-Entity 6 – NutritionGoals
+Entity 7 – NutritionGoals
 Represents the user's daily nutritional targets.
 
 ##API Usage
