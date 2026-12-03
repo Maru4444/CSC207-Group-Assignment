@@ -46,7 +46,7 @@ Main Flow:
 4. Application compares the user's daily nutritional intake against these targets and displays the amount consumed and the amount remaining for each nutrient.
 5. User can revisit the section to monitor their progress throughout the day.
 
-Use Case 4 – Edit or Delete a Recipe; Use Case 4 – Copy, Edit or Delete a Recipe\
+RICHARD - Use Case 4 – Edit or Delete a Recipe; Use Case 4 – Copy, Edit or Delete a Recipe\
 User Story - I want to edit the recipe's I've created or create an alternative version of an existing recipe
 
 Main Flow:
