@@ -1,0 +1,110 @@
+package view;
+
+import interface_adapter.nutritional_goals_monitor.NutritionalGoalsMonitorController;
+import interface_adapter.nutritional_goals_monitor.NutritionalGoalsMonitorState;
+import interface_adapter.nutritional_goals_monitor.NutritionalGoalsMonitorViewModel;
+
+import javax.swing.*;
+import java.awt.*;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+
+public class NutritionalGoalsMonitorView extends JPanel implements PropertyChangeListener {
+  private final NutritionalGoalsMonitorViewModel viewModel;
+  private NutritionalGoalsMonitorController controller;
+
+  private final JTextField caloriesField = new JTextField(8);
+  private final JTextField proteinField = new JTextField(8);
+  private final JTextField carbsField = new JTextField(8);
+  private final JTextField fatField = new JTextField(8);
+
+  private final JLabel caloriesSummary = new JLabel("Calories: 0 / 0 kcal (Remaining: 0)");
+  private final JLabel proteinSummary = new JLabel("Protein: 0 / 0 g (Remaining: 0)");
+  private final JLabel carbsSummary = new JLabel("Carbs: 0 / 0 g (Remaining: 0)");
+  private final JLabel fatSummary = new JLabel("Fat: 0 / 0 g (Remaining: 0)");
+  private final JLabel errorLabel = new JLabel("");
+
+  public NutritionalGoalsMonitorView(NutritionalGoalsMonitorViewModel viewModel) {
+    this.viewModel = viewModel;
+    this.viewModel.addPropertyChangeListener(this);
+
+    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    errorLabel.setForeground(Color.RED);
+
+    // Input Panel
+    JPanel inputPanel = new JPanel(new GridLayout(4, 2, 8, 8));
+    inputPanel.setBorder(BorderFactory.createTitledBorder("Set Daily Targets"));
+    inputPanel.add(new JLabel("Target Calories (kcal):"));
+    inputPanel.add(caloriesField);
+    inputPanel.add(new JLabel("Target Protein (g):"));
+    inputPanel.add(proteinField);
+    inputPanel.add(new JLabel("Target Carbs (g):"));
+    inputPanel.add(carbsField);
+    inputPanel.add(new JLabel("Target Fat (g):"));
+    inputPanel.add(fatField);
+
+    JButton saveButton = new JButton("Save Goals");
+    saveButton.addActionListener(e -> {
+      if (controller != null) {
+        controller.execute(
+            viewModel.getState().getUsername(),
+            caloriesField.getText(),
+            proteinField.getText(),
+            carbsField.getText(),
+            fatField.getText()
+        );
+      }
+    });
+
+    // Progress Panel
+    JPanel progressPanel = new JPanel(new GridLayout(4, 1, 6, 6));
+    progressPanel.setBorder(BorderFactory.createTitledBorder("Today's Progress"));
+    progressPanel.add(caloriesSummary);
+    progressPanel.add(proteinSummary);
+    progressPanel.add(carbsSummary);
+    progressPanel.add(fatSummary);
+
+    add(inputPanel);
+    add(saveButton);
+    add(errorLabel);
+    add(progressPanel);
+  }
+
+  public void setController(NutritionalGoalsMonitorController controller) {
+    this.controller = controller;
+    // Immediately load saved goals and today's food log from JSON on startup
+    this.controller.loadProgress(viewModel.getState().getUsername());
+  }
+
+  @Override
+  public void propertyChange(PropertyChangeEvent evt) {
+    NutritionalGoalsMonitorState state = (NutritionalGoalsMonitorState) evt.getNewValue();
+
+    if (state.getErrorMessage() != null) {
+      errorLabel.setText(state.getErrorMessage());
+      return;
+    }
+    errorLabel.setText("");
+
+    // Populate input boxes with current saved goals
+    caloriesField.setText(String.valueOf(state.getTargetCalories()));
+    proteinField.setText(String.valueOf(state.getTargetProtein()));
+    carbsField.setText(String.valueOf(state.getTargetCarbs()));
+    fatField.setText(String.valueOf(state.getTargetFat()));
+
+    // Update progress labels
+    caloriesSummary.setText(formatLine("Calories", "kcal",
+        state.getConsumedCalories(), state.getTargetCalories(), state.getRemainingCalories()));
+    proteinSummary.setText(formatLine("Protein", "g",
+        state.getConsumedProtein(), state.getTargetProtein(), state.getRemainingProtein()));
+    carbsSummary.setText(formatLine("Carbs", "g",
+        state.getConsumedCarbs(), state.getTargetCarbs(), state.getRemainingCarbs()));
+    fatSummary.setText(formatLine("Fat", "g",
+        state.getConsumedFat(), state.getTargetFat(), state.getRemainingFat()));
+  }
+
+  private String formatLine(String label, String unit, double consumed, double target, double remaining) {
+    return String.format("%s: %.1f / %.1f %s (Remaining: %.1f %s)",
+        label, consumed, target, unit, remaining, unit);
+  }
+}
