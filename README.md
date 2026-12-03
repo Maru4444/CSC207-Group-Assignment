@@ -63,6 +63,9 @@ Represents an individual using the application.
 Entity 2 – Recipe
 Represents a recipe created and saved by a user.
 
+Entity 3 - RecipeManager
+Handles recipe creation, editing, and deletion.
+
 Entity 3 – Ingredient
 Represents an individual food item included in a recipe or food log.
 
