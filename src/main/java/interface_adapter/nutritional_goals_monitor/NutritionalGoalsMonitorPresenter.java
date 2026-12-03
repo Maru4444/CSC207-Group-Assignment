@@ -33,6 +33,7 @@ public class NutritionalGoalsMonitorPresenter implements NutritionalGoalsMonitor
     state.setRemainingFat(outputData.getRemaining().getFat());
 
     state.setErrorMessage(null);
+    state.setWarningMessage(outputData.getWarningMessage());
     viewModel.setState(state);
     viewModel.firePropertyChanged();
   }
@@ -41,6 +42,7 @@ public class NutritionalGoalsMonitorPresenter implements NutritionalGoalsMonitor
   public void prepareFailView(String errorMessage) {
     NutritionalGoalsMonitorState state = viewModel.getState();
     state.setErrorMessage(errorMessage);
+    state.setWarningMessage(null);
     viewModel.setState(state);
     viewModel.firePropertyChanged();
   }

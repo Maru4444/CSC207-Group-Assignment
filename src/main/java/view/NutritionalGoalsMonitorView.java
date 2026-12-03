@@ -83,6 +83,9 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
     if (state.getErrorMessage() != null) {
       errorLabel.setText(state.getErrorMessage());
       return;
+    } else if (state.getWarningMessage() != null) {
+      errorLabel.setText(state.getWarningMessage());
+      return;
     }
     errorLabel.setText("");
 

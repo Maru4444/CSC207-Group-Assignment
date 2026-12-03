@@ -18,6 +18,7 @@ public class NutritionalGoalsMonitorState {
   private double remainingFat;
 
   private String errorMessage;
+  private String warningMessage;
 
   // Getters & Setters
   public String getUsername() { return username; }
@@ -61,4 +62,7 @@ public class NutritionalGoalsMonitorState {
 
   public String getErrorMessage() { return errorMessage; }
   public void setErrorMessage(String errorMessage) { this.errorMessage = errorMessage; }
+
+  public String getWarningMessage() { return warningMessage; }
+  public void setWarningMessage(String warningMessage) { this.warningMessage = warningMessage; }
 }
