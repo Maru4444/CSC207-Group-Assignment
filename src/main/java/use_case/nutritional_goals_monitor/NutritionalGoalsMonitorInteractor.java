@@ -56,10 +56,10 @@ public class NutritionalGoalsMonitorInteractor implements NutritionalGoalsMonito
   }
 
   private String buildWarningMessage(NutritionGoals goals) {
-    if (goals.getTargetCalories() > 0 && goals.getTargetCalories() < MIN_SAFE_CALORIES) {
+    if (goals.getTargetCalories() >= 0 && goals.getTargetCalories() < MIN_SAFE_CALORIES) {
       return "Warning: Daily calorie target is below 1,200 kcal. Ensure your targets meet basic nutritional needs.";
     }
-    if (goals.getTargetProtein() > 0 && goals.getTargetProtein() < MIN_SAFE_PROTEIN) {
+    if (goals.getTargetProtein() >= 0 && goals.getTargetProtein() < MIN_SAFE_PROTEIN) {
       return "Warning: Daily protein target is below 30g.";
     }
     return null;
