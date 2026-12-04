@@ -1,4 +1,4 @@
-package interface_adapter.nutritional_goals_monitor;
+package interface_adapters.nutritional_goals_monitor;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;

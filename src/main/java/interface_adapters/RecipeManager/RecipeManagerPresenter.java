@@ -1,7 +1,7 @@
-package interface_adapters.recipe_manager;
+package interface_adapters.RecipeManager;
 
-import use_case.recipe_manager.RecipeManagerOutputBoundary;
-import use_case.recipe_manager.RecipeManagerOutputData;
+import use_case.RecipeManager.RecipeManagerOutputBoundary;
+import use_case.RecipeManager.RecipeManagerOutputData;
 
 /**
  * Presents the results of recipe-management operations.

@@ -1,8 +1,8 @@
 import data_access.InMemoryRecipeManagerDataAccessObject;
 
-import interface_adapters.recipe_manager.RecipeManagerController;
-import interface_adapters.recipe_manager.RecipeManagerPresenter;
-import interface_adapters.recipe_manager.RecipeManagerViewModel;
+import interface_adapters.RecipeManager.RecipeManagerController;
+import interface_adapters.RecipeManager.RecipeManagerPresenter;
+import interface_adapters.RecipeManager.RecipeManagerViewModel;
 
 import use_case.RecipeManager.RecipeManagerInteractor;
 

@@ -1,8 +1,8 @@
 package view;
 
-import interface_adapter.nutritional_goals_monitor.NutritionalGoalsMonitorController;
-import interface_adapter.nutritional_goals_monitor.NutritionalGoalsMonitorState;
-import interface_adapter.nutritional_goals_monitor.NutritionalGoalsMonitorViewModel;
+import interface_adapters.nutritional_goals_monitor.NutritionalGoalsMonitorController;
+import interface_adapters.nutritional_goals_monitor.NutritionalGoalsMonitorState;
+import interface_adapters.nutritional_goals_monitor.NutritionalGoalsMonitorViewModel;
 
 import javax.swing.*;
 import java.awt.*;

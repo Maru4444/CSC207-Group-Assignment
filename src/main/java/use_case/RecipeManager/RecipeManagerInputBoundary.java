@@ -1,4 +1,4 @@
-package use_case.recipe_manager;
+package use_case.RecipeManager;
 
 /**
  * Input boundary for the Recipe Manager use case.

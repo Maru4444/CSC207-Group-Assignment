@@ -1,4 +1,4 @@
-package interface_adapters.recipe_manager;
+package interface_adapters.RecipeManager;
 
 import entity.Recipe;
 import entity.NutritionInfo;

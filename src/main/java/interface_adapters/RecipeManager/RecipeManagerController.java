@@ -1,10 +1,10 @@
-package interface_adapters.recipe_manager;
+package interface_adapters.RecipeManager;
 
 import entity.Recipe;
 import entity.Ingredient;
 
-import use_case.recipe_manager.RecipeManagerInputBoundary;
-import use_case.recipe_manager.RecipeManagerInputData;
+import use_case.RecipeManager.RecipeManagerInputBoundary;
+import use_case.RecipeManager.RecipeManagerInputData;
 
 import java.util.List;
 

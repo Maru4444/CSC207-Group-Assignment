@@ -1,4 +1,4 @@
-package use_case.recipe_manager;
+package use_case.RecipeManager;
 
 import entity.Recipe;
 import entity.Ingredient;

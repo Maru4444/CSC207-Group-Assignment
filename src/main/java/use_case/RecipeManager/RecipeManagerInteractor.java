@@ -3,10 +3,10 @@ package use_case.RecipeManager;
 import entity.Recipe;
 import entity.Ingredient;
 import entity.NutritionInfo;
-import use_case.recipe_manager.RecipeManagerInputBoundary;
-import use_case.recipe_manager.RecipeManagerInputData;
-import use_case.recipe_manager.RecipeManagerOutputBoundary;
-import use_case.recipe_manager.RecipeManagerOutputData;
+import use_case.RecipeManager.RecipeManagerInputBoundary;
+import use_case.RecipeManager.RecipeManagerInputData;
+import use_case.RecipeManager.RecipeManagerOutputBoundary;
+import use_case.RecipeManager.RecipeManagerOutputData;
 
 import java.util.List;
 

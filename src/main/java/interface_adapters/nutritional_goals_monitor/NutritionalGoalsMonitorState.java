@@ -1,4 +1,4 @@
-package interface_adapter.nutritional_goals_monitor;
+package interface_adapters.nutritional_goals_monitor;
 
 public class NutritionalGoalsMonitorState {
   private String username = "default_user";

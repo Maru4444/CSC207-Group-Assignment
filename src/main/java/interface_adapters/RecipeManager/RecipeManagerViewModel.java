@@ -1,4 +1,6 @@
-package interface_adapters.recipe_manager;
+package interface_adapters.RecipeManager;
+
+import interface_adapters.RecipeManager.RecipeManagerState;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;

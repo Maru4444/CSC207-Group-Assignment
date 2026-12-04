@@ -1,4 +1,4 @@
-package interface_adapter.nutritional_goals_monitor;
+package interface_adapters.nutritional_goals_monitor;
 
 import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorOutputBoundary;
 import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorOutputData;
