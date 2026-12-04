@@ -1,3 +1,4 @@
+
 package interface_adapters.RecipeManager;
 
 import entity.Recipe;
@@ -22,28 +23,28 @@ public class RecipeManagerController {
     public void addRecipe(Recipe recipe) {
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.ADD_RECIPE,
-                null, recipe, null, null, null, 0
+                null, recipe, null, null, null, 0, 0
         ));
     }
 
     public void getSavedRecipes() {
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.GET_RECIPES,
-                null, null, null, null, null, 0
+                null, null, null, null, null, 0, 0
         ));
     }
 
     public void findRecipe(String recipeId) {
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.FIND_RECIPE,
-                recipeId, null, null, null, null, 0
+                recipeId, null, null, null, null, 0, 0
         ));
     }
 
     public void copyRecipe(String recipeId) {
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.COPY_RECIPE,
-                recipeId, null, null, null, null, 0
+                recipeId, null, null, null, null, 0, 0
         ));
     }
 
@@ -54,7 +55,7 @@ public class RecipeManagerController {
 
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.EDIT_RECIPE,
-                recipeId, null, newName, instructions, null, 0
+                recipeId, null, newName, instructions, null, 0, 0
         ));
     }
 
@@ -65,7 +66,7 @@ public class RecipeManagerController {
 
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.ADD_INGREDIENT,
-                recipeId, null, null, null, ingredient, quantity
+                recipeId, null, null, null, ingredient, quantity, 0
         ));
     }
 
@@ -75,7 +76,7 @@ public class RecipeManagerController {
 
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.REMOVE_INGREDIENT,
-                recipeId, null, null, null, ingredient, 0
+                recipeId, null, null, null, ingredient, 0, 0
         ));
     }
 
@@ -86,21 +87,42 @@ public class RecipeManagerController {
 
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.EDIT_INGREDIENT_QUANTITY,
-                recipeId, null, null, null, ingredient, newQuantity
+                recipeId, null, null, null, ingredient, newQuantity, 0
+        ));
+    }
+
+    public void editServingSize(String recipeId, int servingSize) {
+        interactor.execute(new RecipeManagerInputData(
+                RecipeManagerInputData.Action.EDIT_SERVING_SIZE,
+                recipeId, null, null, null, null, 0, servingSize
+        ));
+    }
+
+    public void getServingSize(String recipeId) {
+        interactor.execute(new RecipeManagerInputData(
+                RecipeManagerInputData.Action.GET_SERVING_SIZE,
+                recipeId, null, null, null, null, 0, 0
         ));
     }
 
     public void getRecipeNutrition(String recipeId) {
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.GET_NUTRITION,
-                recipeId, null, null, null, null, 0
+                recipeId, null, null, null, null, 0, 0
+        ));
+    }
+
+    public void getNutritionPerServing(String recipeId) {
+        interactor.execute(new RecipeManagerInputData(
+                RecipeManagerInputData.Action.GET_NUTRITION_PER_SERVING,
+                recipeId, null, null, null, null, 0, 0
         ));
     }
 
     public void deleteRecipe(String recipeId) {
         interactor.execute(new RecipeManagerInputData(
                 RecipeManagerInputData.Action.DELETE_RECIPE,
-                recipeId, null, null, null, null, 0
+                recipeId, null, null, null, null, 0, 0
         ));
     }
 }
