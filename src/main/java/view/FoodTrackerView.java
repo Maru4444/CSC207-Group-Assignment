@@ -1,8 +1,11 @@
 
-package interface_adapters.food_tracker;
+package view;
 
 import entity.MealType;
 import entity.NutritionInfo;
+import interface_adapters.food_tracker.FoodTrackerController;
+import interface_adapters.food_tracker.FoodTrackerState;
+import interface_adapters.food_tracker.FoodTrackerViewModel;
 
 import javax.swing.*;
 import java.awt.*;
