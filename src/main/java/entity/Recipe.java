@@ -11,6 +11,7 @@ public class Recipe {
 
     private final String recipeId;
     private String name;
+    private int servingSize;
     private List<Ingredient> ingredients;
     private List<Double> quantities;
     private List<String> instructions;
@@ -20,13 +21,17 @@ public class Recipe {
      *
      * @param name the name of the recipe
      */
-    public Recipe(String name) {
+    public Recipe(String name, int servingSize) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Recipe name cannot be empty.");
+        }
+        if (servingSize <= 0) {
+            throw new IllegalArgumentException("Serving size must be positive.");
         }
 
         this.recipeId = UUID.randomUUID().toString();
         this.name = name;
+        this.servingSize = servingSize;
         this.ingredients = new ArrayList<>();
         this.quantities = new ArrayList<>();
         this.instructions = new ArrayList<>();
@@ -38,6 +43,10 @@ public class Recipe {
 
     public String getName() {
         return name;
+    }
+
+    public int getServingSize() {
+        return servingSize;
     }
 
     public List<Ingredient> getIngredients() {
@@ -63,6 +72,19 @@ public class Recipe {
         }
 
         this.name = newName;
+    }
+
+    /**
+     * Changes the recipe serving size.
+     *
+     * @param newServingSize the new number of servings
+     */
+    public void editServingSize(int newServingSize) {
+        if (newServingSize <= 0) {
+            throw new IllegalArgumentException("Serving size must be positive.");
+        }
+
+        this.servingSize = newServingSize;
     }
 
     /**
@@ -157,12 +179,21 @@ public class Recipe {
     }
 
     /**
+     * Calculates the nutritional information per serving.
+     *
+     * @return nutritional information for one serving
+     */
+    public NutritionInfo calculateNutritionPerServing() {
+        return calculateNutrition().scale(1.0 / servingSize);
+    }
+
+    /**
      * Creates an independent copy of this recipe.
      *
      * @return a new recipe with the same ingredients and instructions
      */
     public Recipe copy() {
-        Recipe newRecipe = new Recipe("Copy of " + this.name);
+        Recipe newRecipe = new Recipe("Copy of " + this.name, this.servingSize);
 
         newRecipe.ingredients = new ArrayList<>(this.ingredients);
         newRecipe.quantities = new ArrayList<>(this.quantities);
