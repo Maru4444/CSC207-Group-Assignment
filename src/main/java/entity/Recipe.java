@@ -21,7 +21,7 @@ public class Recipe {
      * @param name the name of the recipe
      */
     public Recipe(String name) {
-        if (name == null || name.trim().isEmpty()) {
+        if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Recipe name cannot be empty.");
         }
 
@@ -58,7 +58,7 @@ public class Recipe {
      * @param newName the new recipe name
      */
     public void editName(String newName) {
-        if (newName == null || newName.trim().isEmpty()) {
+        if (newName == null || newName.isBlank()) {
             throw new IllegalArgumentException("Recipe name cannot be empty.");
         }
 
@@ -86,6 +86,10 @@ public class Recipe {
      * @param ingredient the ingredient to remove
      */
     public void removeIngredient(Ingredient ingredient) {
+        if (ingredient == null) {
+            throw new IllegalArgumentException("Cannot remove empty ingredient.");
+        }
+
         for (int i = 0; i < ingredients.size(); i++) {
             if (ingredients.get(i).getFdcId().equals(ingredient.getFdcId())) {
                 ingredients.remove(i);
@@ -103,8 +107,8 @@ public class Recipe {
      */
     public void editIngredientQuantity(Ingredient ingredient,
                                        double newQuantity) {
-        if (newQuantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be positive.");
+        if (ingredient == null || newQuantity <= 0) {
+            throw new IllegalArgumentException("Invalid ingredient or quantity.");
         }
 
         for (int i = 0; i < ingredients.size(); i++) {
@@ -140,16 +144,11 @@ public class Recipe {
         NutritionInfo total = new NutritionInfo(0, 0, 0, 0);
 
         for (int i = 0; i < ingredients.size(); i++) {
-            NutritionInfo nutrition = ingredients.get(i).getNutritionInfo();
+            NutritionInfo nutrition = ingredients.get(i).getNutritionPer100g();
 
             double multiplier = quantities.get(i) / 100.0;
 
-            NutritionInfo adjusted = new NutritionInfo(
-                    nutrition.getCalories() * multiplier,
-                    nutrition.getProtein() * multiplier,
-                    nutrition.getCarbs() * multiplier,
-                    nutrition.getFat() * multiplier
-            );
+            NutritionInfo adjusted = nutrition.scale(multiplier);
 
             total = total.add(adjusted);
         }
