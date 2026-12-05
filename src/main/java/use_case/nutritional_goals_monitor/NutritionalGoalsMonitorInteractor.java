@@ -21,8 +21,8 @@ public class NutritionalGoalsMonitorInteractor implements NutritionalGoalsMonito
 
   @Override
   public void execute(NutritionalGoalsMonitorInputData inputData) {
-    if (inputData.getCalories() <= 0 || inputData.getProtein() < 0
-        || inputData.getCarbs() <= 0 || inputData.getFat() < 0) {
+    if (inputData.getCalories() < 0 || inputData.getProtein() < 0
+        || inputData.getCarbs() < 0 || inputData.getFat() < 0) {
       presenter.prepareFailView("Nutritional goals cannot be negative.");
       return;
     }
