@@ -17,6 +17,8 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
   private final JTextField proteinField = new JTextField(8);
   private final JTextField carbsField = new JTextField(8);
   private final JTextField fatField = new JTextField(8);
+  private final JComboBox<String> modeSelector =
+      new JComboBox<>(new String[]{"Standard Health", "High-Protein", "Low-Carb / Keto"});
 
   private final JLabel caloriesSummary = new JLabel("Calories: 0 / 0 kcal (Remaining: 0)");
   private final JLabel proteinSummary = new JLabel("Protein: 0 / 0 g (Remaining: 0)");
@@ -31,8 +33,8 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
     errorLabel.setForeground(Color.RED);
 
-    // Input Panel
-    JPanel inputPanel = new JPanel(new GridLayout(4, 2, 8, 8));
+    // Input Panel (5 rows: 4 targets + 1 strategy mode selector)
+    JPanel inputPanel = new JPanel(new GridLayout(5, 2, 8, 8));
     inputPanel.setBorder(BorderFactory.createTitledBorder("Set Daily Targets"));
     inputPanel.add(new JLabel("Target Calories (kcal):"));
     inputPanel.add(caloriesField);
@@ -42,6 +44,8 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
     inputPanel.add(carbsField);
     inputPanel.add(new JLabel("Target Fat (g):"));
     inputPanel.add(fatField);
+    inputPanel.add(new JLabel("Goal Mode:"));
+    inputPanel.add(modeSelector);
 
     JButton saveButton = new JButton("Save Goals");
     saveButton.addActionListener(e -> {
@@ -51,7 +55,8 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
             caloriesField.getText(),
             proteinField.getText(),
             carbsField.getText(),
-            fatField.getText()
+            fatField.getText(),
+            (String) modeSelector.getSelectedItem()
         );
       }
     });
@@ -72,22 +77,25 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
 
   public void setController(NutritionalGoalsMonitorController controller) {
     this.controller = controller;
-    // Immediately load saved goals and today's food log from JSON on startup
     this.controller.loadProgress(viewModel.getState().getUsername());
   }
 
   @Override
   public void propertyChange(PropertyChangeEvent evt) {
-    NutritionalGoalsMonitorState state = (NutritionalGoalsMonitorState) evt.getNewValue();
+    NutritionalGoalsMonitorState state = viewModel.getState();
 
     if (state.getErrorMessage() != null) {
+      errorLabel.setForeground(Color.RED);
       errorLabel.setText(state.getErrorMessage());
       return;
-    } else if (state.getWarningMessage() != null) {
-      errorLabel.setText(state.getWarningMessage());
-      return;
     }
-    errorLabel.setText("");
+
+    if (state.getWarningMessage() != null) {
+      errorLabel.setForeground(Color.ORANGE);
+      errorLabel.setText(state.getWarningMessage());
+    } else {
+      errorLabel.setText("");
+    }
 
     // Populate input boxes with current saved goals
     caloriesField.setText(String.valueOf(state.getTargetCalories()));
