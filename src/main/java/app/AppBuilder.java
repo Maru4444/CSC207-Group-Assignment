@@ -115,9 +115,7 @@ public class AppBuilder {
         application.add(cardPanel);
 
         // Start on the Nutritional Goals view until a main dashboard/nav bar is added
-
-        // Start on Create Recipe (for testing purposes)
-        viewManagerModel.setState(createRecipeView.getViewName());
+        viewManagerModel.setState(nutritionalGoalsView.getViewName());
         viewManagerModel.notifyViewChanged();
 
         return application;
