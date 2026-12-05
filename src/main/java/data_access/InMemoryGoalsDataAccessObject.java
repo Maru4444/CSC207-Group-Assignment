@@ -7,9 +7,6 @@ import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorDataAccessInter
 import java.util.HashMap;
 import java.util.Map;
 
-/* Goal of this class is to test UseCase 3 for the time being, removable
-Based on the in lab one
- */
 public class InMemoryGoalsDataAccessObject implements NutritionalGoalsMonitorDataAccessInterface {
     private final Map<String, NutritionGoals> goalsByUser = new HashMap<>();
 

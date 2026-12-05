@@ -9,9 +9,7 @@ import entity.NutritionInfo;
 public class NutritionalGoalsMonitorInteractor implements NutritionalGoalsMonitorInputBoundary {
   private final NutritionalGoalsMonitorDataAccessInterface dataAccess;
   private final NutritionalGoalsMonitorOutputBoundary presenter;
-
-  private static final double MIN_SAFE_CALORIES = 1200.0;
-  private static final double MIN_SAFE_PROTEIN = 30.0;
+  private GoalWarningStrategy warningStrategy = new StandardHealthWarningStrategy();
 
   public NutritionalGoalsMonitorInteractor(NutritionalGoalsMonitorDataAccessInterface dataAccess,
                             NutritionalGoalsMonitorOutputBoundary presenter) {
@@ -25,6 +23,10 @@ public class NutritionalGoalsMonitorInteractor implements NutritionalGoalsMonito
         || inputData.getCarbs() < 0 || inputData.getFat() < 0) {
       presenter.prepareFailView("Nutritional goals cannot be negative.");
       return;
+    }
+
+    if (inputData.getWarningStrategy() != null) {
+      this.warningStrategy = inputData.getWarningStrategy();
     }
 
     NutritionGoals goals = new NutritionGoals(
@@ -51,10 +53,11 @@ public class NutritionalGoalsMonitorInteractor implements NutritionalGoalsMonito
         goals.getTargetCarbs() - consumed.getCarbs(),
         goals.getTargetFat() - consumed.getFat()
     );
-    String warningMessage = buildWarningMessage(goals);
+    String warningMessage = warningStrategy.evaluateWarning(goals);
     presenter.prepareSuccessView(new NutritionalGoalsMonitorOutputData(goals, consumed, remaining, warningMessage));
   }
 
+  /*
   private String buildWarningMessage(NutritionGoals goals) {
     if (goals.getTargetCalories() >= 0 && goals.getTargetCalories() < MIN_SAFE_CALORIES) {
       return "Warning: Daily calorie target is below 1,200 kcal. Ensure your targets meet basic nutritional needs.";
@@ -64,5 +67,5 @@ public class NutritionalGoalsMonitorInteractor implements NutritionalGoalsMonito
     }
     return null;
   }
-
+*/
 }
