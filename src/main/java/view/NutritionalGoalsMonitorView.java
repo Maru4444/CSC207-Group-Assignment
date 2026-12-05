@@ -81,13 +81,17 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
     NutritionalGoalsMonitorState state = (NutritionalGoalsMonitorState) evt.getNewValue();
 
     if (state.getErrorMessage() != null) {
+      errorLabel.setForeground(Color.RED);
       errorLabel.setText(state.getErrorMessage());
       return;
-    } else if (state.getWarningMessage() != null) {
-      errorLabel.setText(state.getWarningMessage());
-      return;
     }
-    errorLabel.setText("");
+
+    if (state.getWarningMessage() != null) {
+      errorLabel.setForeground(Color.ORANGE);
+      errorLabel.setText(state.getWarningMessage());
+    } else {
+      errorLabel.setText("");
+    }
 
     // Populate input boxes with current saved goals
     caloriesField.setText(String.valueOf(state.getTargetCalories()));
