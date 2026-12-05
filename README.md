@@ -1,8 +1,6 @@
 # CSC207-Group-Assignment
 
-## RICHARD: Recipe Creator and Nutrition Tracker
-
-https://github.com/CSC207-2026F-UofT/ca-login/tree/main/src 
+## Recipe Creator and Nutrition Tracker
 
 External API: USDA Food Data Central API (https://fdc.nal.usda.gov/api-guide/)
 
@@ -12,8 +10,8 @@ The application will focus on three main functionalities:
 3. Nutrition Tracking: Log meals and monitor daily nutrition against customizable nutrition goals.
 
 ## Use Cases
-EBUKA- Use Case 1 – Create a Recipe; User creates and saves a recipe containing ingredients and preparation instructions.\
-User Story – Create and Manage Recipes, Search Ingredients and Calculate Nutrition
+EBUKA - Use Case 1 – Create a Recipe; User creates and saves a recipe containing ingredients and preparation instructions.\
+User Story – As a user, I want to search ingredients and calculate nutrition so that I can create and manage recipes.
 
 Main Flow:
 1. User navigates to the recipe creation section.
@@ -24,8 +22,8 @@ Main Flow:
 6. Application validates and saves the recipe to the user's saved recipes.
 
 
-Use Case 2 – Track Daily Nutrition; User logs a meal and views their accumulated daily nutritional intake.\
-User Story – Track nutrition over time in order to monitor progress and maintain consistency
+MALIHA - Use Case 2 – Track Daily Nutrition; User logs a meal and views their accumulated daily nutritional intake.\
+User Story – As a user, I want to track nutrition over time in order to monitor progress and maintain consistency
 
 Main Flow:
 1. User navigates to the daily nutrition tracker and selects a meal category (breakfast, lunch, dinner, or snack).
@@ -36,8 +34,8 @@ Main Flow:
 6. The application displays the updated totals alongside the user's daily nutritional goals.
 
 
-ANISHA- Use Case 3 – Set and Monitor Nutritional Goals; user establishes nutritional targets and monitors their progress.\
-User Story – I want to establish daily nutritional goals so that I can compare my actual food intake against my personal targets.
+ANISHA - Use Case 3 – Set and Monitor Nutritional Goals; user establishes nutritional targets and monitors their progress.\
+User Story – As a user, I want to establish daily nutritional goals so that I can compare my actual food intake against my personal targets.
 
 Main Flow:
 1. User navigates to the nutritional goals section.
@@ -47,7 +45,7 @@ Main Flow:
 5. User can revisit the section to monitor their progress throughout the day.
 
 RICHARD - Use Case 4 – Edit or Delete a Recipe; Use Case 4 – Copy, Edit or Delete a Recipe\
-User Story - I want to edit the recipe's I've created or create an alternative version of an existing recipe
+User Story - As a user, I want to edit the recipe's I've created or create an alternative version of an existing recipe
 
 Main Flow:
 1. User navigates to their saved recipes and selects a recipe.
