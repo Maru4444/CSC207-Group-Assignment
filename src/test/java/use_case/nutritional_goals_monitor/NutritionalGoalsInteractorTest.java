@@ -1,6 +1,5 @@
 package use_case.nutritional_goals_monitor;
 
-import data_access.InMemoryGoalsDataAccessObject;
 import entity.NutritionGoals;
 import org.junit.jupiter.api.Test;
 
@@ -55,7 +54,7 @@ class NutritionalGoalsMonitorInteractorTest {
   @Test
   void successLoadProgressTest() {
     InMemoryGoalsDataAccessObject dao = new InMemoryGoalsDataAccessObject();
-    dao.saveGoals("anisha", new NutritionGoals(2000, 150, 200, 65));
+    dao.saveGoals("default", new NutritionGoals(2000, 150, 200, 65));
 
     NutritionalGoalsMonitorOutputBoundary presenter = new NutritionalGoalsMonitorOutputBoundary() {
       @Override
@@ -73,4 +72,27 @@ class NutritionalGoalsMonitorInteractorTest {
     NutritionalGoalsMonitorInputBoundary interactor = new NutritionalGoalsMonitorInteractor(dao, presenter);
     interactor.loadProgress("anisha");
   }
+
+  @Test
+  void highProteinStrategyWarningTest() {
+    InMemoryGoalsDataAccessObject dao = new InMemoryGoalsDataAccessObject();
+
+    NutritionalGoalsMonitorOutputBoundary presenter = new NutritionalGoalsMonitorOutputBoundary() {
+      @Override
+      public void prepareSuccessView(NutritionalGoalsMonitorOutputData outputData) {
+        assertEquals("Warning: High-protein mode recommends at least 1,500 kcal.", outputData.getWarningMessage());
+      }
+
+      @Override
+      public void prepareFailView(String errorMessage) {
+        fail("Unexpected failure: " + errorMessage);
+      }
+    };
+
+    NutritionalGoalsMonitorInputBoundary interactor = new NutritionalGoalsMonitorInteractor(dao, presenter);
+    interactor.execute(new NutritionalGoalsMonitorInputData(
+        "anisha", 1300, 80, 120, 40, new HighProteinWarningStrategy()
+    ));
+  }
+
 }

@@ -1,7 +1,6 @@
 package interface_adapters.nutritional_goals_monitor;
 
-import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorInputBoundary;
-import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorInputData;
+import use_case.nutritional_goals_monitor.*;
 
 /**
  * Controller for the Nutritional Goals Monitor Use Case.
@@ -21,22 +20,42 @@ public class NutritionalGoalsMonitorController {
    * @param proteinText  the target daily protein (g) entered by the user
    * @param carbsText    the target daily carbohydrates (g) entered by the user
    * @param fatText      the target daily fat (g) entered by the user
+   * @param mode         the selected dietary goal mode ("Standard Health" or "High-Protein")
    */
   public void execute(String username, String caloriesText, String proteinText,
-                      String carbsText, String fatText) {
+                      String carbsText, String fatText, String mode) {
     try {
       double calories = Double.parseDouble(caloriesText.trim());
       double protein = Double.parseDouble(proteinText.trim());
       double carbs = Double.parseDouble(carbsText.trim());
       double fat = Double.parseDouble(fatText.trim());
 
+      GoalWarningStrategy strategy;
+      if ("High-Protein".equals(mode)) {
+        strategy = new HighProteinWarningStrategy();
+      } else if ("Low-Carb / Keto".equals(mode)) {
+        strategy = new LowCarbWarningStrategy();
+      } else {
+        strategy = new StandardHealthWarningStrategy();
+      }
+      if ("High-Protein + Keto".equals(mode)) {
+        strategy = new CombinedWarningDecorator(
+            new HighProteinWarningStrategy(),
+            new LowCarbWarningStrategy()
+        );
+      }
+
+
+
       NutritionalGoalsMonitorInputData inputData = new NutritionalGoalsMonitorInputData(
-          username, calories, protein, carbs, fat
+          username, calories, protein, carbs, fat, strategy
       );
       interactor.execute(inputData);
     } catch (NumberFormatException e) {
       // trigger the Interactor's invalid-input fail view
-      interactor.execute(new NutritionalGoalsMonitorInputData(username, -1, 0, 0, 0));
+      interactor.execute(new NutritionalGoalsMonitorInputData(
+          username, -1, 0, 0, 0, new StandardHealthWarningStrategy()
+      ));
     }
   }
 

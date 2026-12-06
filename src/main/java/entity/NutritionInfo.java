@@ -40,4 +40,17 @@ public class NutritionInfo {
         this.fat + other.fat
     );
   }
+
+  /**
+   * Returns a new NutritionInfo object scaled by a given factor
+   * @param factor of the scale
+   */
+  public NutritionInfo scale(double factor) {
+    return new NutritionInfo(
+            this.calories * factor,
+            this.protein * factor,
+            this.carbs * factor,
+            this.fat * factor
+    );
+  }
 }

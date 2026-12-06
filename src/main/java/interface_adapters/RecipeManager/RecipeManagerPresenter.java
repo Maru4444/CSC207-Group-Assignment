@@ -24,6 +24,7 @@ public class RecipeManagerPresenter implements RecipeManagerOutputBoundary {
      *
      * @param outputData the output data from the Interactor
      */
+
     @Override
     public void present(RecipeManagerOutputData outputData) {
 
@@ -31,8 +32,13 @@ public class RecipeManagerPresenter implements RecipeManagerOutputBoundary {
 
         state.setMessage(outputData.getMessage());
         state.setRecipe(outputData.getRecipe());
-        state.setRecipes(outputData.getRecipes());
         state.setNutritionInfo(outputData.getNutritionInfo());
+
+        if (outputData.getRecipes() != null) {
+            state.setRecipes(outputData.getRecipes());
+        } else {
+            state.setRecipes(viewModel.getState().getRecipes());
+        }
 
         viewModel.setState(state);
     }

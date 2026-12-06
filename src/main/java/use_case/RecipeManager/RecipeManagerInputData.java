@@ -19,7 +19,10 @@ public class RecipeManagerInputData {
         ADD_INGREDIENT,
         REMOVE_INGREDIENT,
         EDIT_INGREDIENT_QUANTITY,
+        EDIT_SERVING_SIZE,
         GET_NUTRITION,
+        GET_NUTRITION_PER_SERVING,
+        GET_SERVING_SIZE,
         DELETE_RECIPE
     }
 
@@ -30,6 +33,7 @@ public class RecipeManagerInputData {
     private final List<String> instructions;
     private final Ingredient ingredient;
     private final double quantity;
+    private final int servingSize;
 
     public RecipeManagerInputData(
             Action action,
@@ -38,7 +42,8 @@ public class RecipeManagerInputData {
             String newName,
             List<String> instructions,
             Ingredient ingredient,
-            double quantity) {
+            double quantity,
+            int servingSize) {
 
         this.action = action;
         this.recipeId = recipeId;
@@ -47,6 +52,7 @@ public class RecipeManagerInputData {
         this.instructions = instructions;
         this.ingredient = ingredient;
         this.quantity = quantity;
+        this.servingSize = servingSize;
     }
 
     public Action getAction() {
@@ -75,5 +81,9 @@ public class RecipeManagerInputData {
 
     public double getQuantity() {
         return quantity;
+    }
+
+    public int getServingSize() {
+        return servingSize;
     }
 }

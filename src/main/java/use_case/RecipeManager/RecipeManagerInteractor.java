@@ -1,29 +1,17 @@
+
 package use_case.RecipeManager;
 
 import entity.Recipe;
 import entity.Ingredient;
 import entity.NutritionInfo;
-import use_case.RecipeManager.RecipeManagerInputBoundary;
-import use_case.RecipeManager.RecipeManagerInputData;
-import use_case.RecipeManager.RecipeManagerOutputBoundary;
-import use_case.RecipeManager.RecipeManagerOutputData;
 
 import java.util.List;
 
-/**
- * Handles the use cases for managing saved recipes.
- */
 public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
 
     private final RecipeManagerDataAccessInterface recipeDataAccess;
     private final RecipeManagerOutputBoundary presenter;
 
-    /**
-     * Creates a new RecipeManagerInteractor.
-     *
-     * @param recipeDataAccess the data access object
-     * @param presenter the presenter used to display results
-     */
     public RecipeManagerInteractor(
             RecipeManagerDataAccessInterface recipeDataAccess,
             RecipeManagerOutputBoundary presenter) {
@@ -32,11 +20,6 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
         this.presenter = presenter;
     }
 
-    /**
-     * Executes the requested recipe-management action.
-     *
-     * @param inputData the input data containing the requested action
-     */
     @Override
     public void execute(RecipeManagerInputData inputData) {
 
@@ -89,8 +72,23 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
                 );
                 break;
 
+            case EDIT_SERVING_SIZE:
+                editServingSize(
+                        inputData.getRecipeId(),
+                        inputData.getServingSize()
+                );
+                break;
+
+            case GET_SERVING_SIZE:
+                getServingSize(inputData.getRecipeId());
+                break;
+
             case GET_NUTRITION:
                 getRecipeNutrition(inputData.getRecipeId());
+                break;
+
+            case GET_NUTRITION_PER_SERVING:
+                getNutritionPerServing(inputData.getRecipeId());
                 break;
 
             case DELETE_RECIPE:
@@ -100,21 +98,21 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
     }
 
     private void addRecipe(Recipe recipe) {
-        if (recipe == null) {
-            throw new IllegalArgumentException("Recipe cannot be null.");
-        }
 
         recipeDataAccess.save(recipe);
 
-        presenter.present(new RecipeManagerOutputData(
-                "Recipe successfully saved.",
-                recipe,
-                null,
-                null
-        ));
+        presenter.present(
+                new RecipeManagerOutputData(
+                        "Recipe created successfully!",
+                        recipe,
+                        recipeDataAccess.getAll(),
+                        null
+                )
+        );
     }
 
     private void getSavedRecipes() {
+
         List<Recipe> recipes = recipeDataAccess.getAll();
 
         presenter.present(new RecipeManagerOutputData(
@@ -126,6 +124,7 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
     }
 
     private void findRecipe(String recipeId) {
+
         Recipe recipe = findRecipeById(recipeId);
 
         presenter.present(new RecipeManagerOutputData(
@@ -137,6 +136,7 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
     }
 
     private void copyRecipe(String recipeId) {
+
         Recipe original = findRecipeById(recipeId);
 
         Recipe copiedRecipe = original.copy();
@@ -158,8 +158,13 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
 
         Recipe recipe = findRecipeById(recipeId);
 
-        recipe.editName(newName);
-        recipe.editInstructions(newInstructions);
+        if (newName != null) {
+            recipe.editName(newName);
+        }
+
+        if (newInstructions != null) {
+            recipe.editInstructions(newInstructions);
+        }
 
         presenter.present(new RecipeManagerOutputData(
                 "Recipe successfully updated.",
@@ -219,13 +224,57 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
         ));
     }
 
+    private void editServingSize(
+            String recipeId,
+            int newServingSize) {
+
+        Recipe recipe = findRecipeById(recipeId);
+
+        recipe.editServingSize(newServingSize);
+
+        presenter.present(new RecipeManagerOutputData(
+                "Recipe serving size successfully updated.",
+                recipe,
+                null,
+                null
+        ));
+    }
+
+    private void getServingSize(String recipeId) {
+
+        Recipe recipe = findRecipeById(recipeId);
+
+        presenter.present(new RecipeManagerOutputData(
+                "Recipe serving size retrieved.",
+                recipe,
+                null,
+                null
+        ));
+    }
+
     private void getRecipeNutrition(String recipeId) {
+
         Recipe recipe = findRecipeById(recipeId);
 
         NutritionInfo nutritionInfo = recipe.calculateNutrition();
 
         presenter.present(new RecipeManagerOutputData(
-                "Nutrition information retrieved.",
+                "Total recipe nutrition retrieved.",
+                recipe,
+                null,
+                nutritionInfo
+        ));
+    }
+
+    private void getNutritionPerServing(String recipeId) {
+
+        Recipe recipe = findRecipeById(recipeId);
+
+        NutritionInfo nutritionInfo =
+                recipe.calculateNutritionPerServing();
+
+        presenter.present(new RecipeManagerOutputData(
+                "Nutrition per serving retrieved.",
                 recipe,
                 null,
                 nutritionInfo
@@ -233,6 +282,7 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
     }
 
     private void deleteRecipe(String recipeId) {
+
         Recipe recipe = findRecipeById(recipeId);
 
         recipeDataAccess.delete(recipeId);
@@ -240,7 +290,7 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
         presenter.present(new RecipeManagerOutputData(
                 "Recipe successfully deleted.",
                 recipe,
-                null,
+                recipeDataAccess.getAll(),
                 null
         ));
     }
@@ -252,6 +302,7 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
      * @return the matching recipe
      */
     private Recipe findRecipeById(String recipeId) {
+
         Recipe recipe = recipeDataAccess.findById(recipeId);
 
         if (recipe == null) {

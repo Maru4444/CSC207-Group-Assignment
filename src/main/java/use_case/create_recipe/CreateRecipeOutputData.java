@@ -1,0 +1,32 @@
+package use_case.create_recipe;
+
+import entity.Recipe;
+import entity.NutritionInfo;
+
+/**
+ * The Output Data for the Create Recipe use case.
+ */
+public class CreateRecipeOutputData {
+
+    private final Recipe recipe;
+    private final NutritionInfo totalNutrition;
+    private final NutritionInfo nutritionPerServing;
+
+    public CreateRecipeOutputData(Recipe recipe,
+                                  NutritionInfo totalNutrition,
+                                  NutritionInfo nutritionPerServing) {
+        this.recipe = recipe;
+        this.totalNutrition = totalNutrition;
+        this.nutritionPerServing = nutritionPerServing;
+    }
+
+    public Recipe getRecipe() {
+        return recipe;
+    }
+    public NutritionInfo getTotalNutrition() {
+        return totalNutrition;
+    }
+    public NutritionInfo getNutritionPerServing() {
+        return nutritionPerServing;
+    }
+}

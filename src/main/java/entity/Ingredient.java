@@ -1,42 +1,45 @@
-/**
- * Note from Anisha - remove after:
- * may want to connect this to NutritionInfo (as in have an object such as NutritionInfo nutritionPer100g something like that
- * ay also want to add a scale method in NutritionInfo? for multiply the nutrition amount, I won't do this in the case another solution is found
- */
 package entity;
 
 /**
- * An entity representing an individual food ingredient.
+ * Represents an ingredient that can be added to a recipe.
  */
 public class Ingredient {
 
     private final String name;
     private final String fdcId;
-    private final NutritionInfo nutritionInfo;
+    private final NutritionInfo nutritionPer100g;
 
     /**
-     * Creates a new Ingredient.
+     * Creates a new Ingredient object
      *
-     * @param name the name of the ingredient
      * @param fdcId the USDA FoodData Central ID
-     * @param nutritionInfo nutritional information per 100 grams
+     * @param name the name of the ingredient
+     * @param nutritionPer100g nutritional information per 100g
      */
-    public Ingredient(String name, String fdcId,
-                      NutritionInfo nutritionInfo) {
+    public Ingredient(String name, String fdcId, NutritionInfo nutritionPer100g) {
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Ingredient must have a name.");
+        }
+        if (fdcId == null || fdcId.isBlank()) {
+            throw new IllegalArgumentException("Food ID cannot be empty.");
+        }
+        if (nutritionPer100g == null) {
+            throw new IllegalArgumentException("Nutrition information must be given.");
+        }
+
         this.name = name;
         this.fdcId = fdcId;
-        this.nutritionInfo = nutritionInfo;
+        this.nutritionPer100g = nutritionPer100g;
     }
 
     public String getName() {
         return name;
     }
-
     public String getFdcId() {
         return fdcId;
     }
-
-    public NutritionInfo getNutritionInfo() {
-        return nutritionInfo;
+    public NutritionInfo getNutritionPer100g() {
+        return nutritionPer100g;
     }
 }
