@@ -10,7 +10,7 @@ public class HighProteinWarningStrategy implements GoalWarningStrategy {
   @Override
   public String evaluateWarning(NutritionGoals goals) {
     if (goals.getTargetCalories() >= 0 && goals.getTargetCalories() < MIN_SAFE_CALORIES) {
-      return "Warning: High-protein mode recommends at least 1,500 kcal.";
+      return "Warning: High-protein mode recommends at least 1,200 kcal.";
     }
     if (goals.getTargetProtein() >= 0 && goals.getTargetProtein() < MIN_PROTEIN) {
       return "Warning: High-protein mode recommends at least 100g protein.";
