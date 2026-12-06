@@ -4,6 +4,8 @@ package interface_adapters.RecipeManager;
 import entity.Recipe;
 import entity.Ingredient;
 
+import data_access.UsdaFoodDataAccessObject;
+
 import use_case.RecipeManager.RecipeManagerInputBoundary;
 import use_case.RecipeManager.RecipeManagerInputData;
 
@@ -11,13 +13,55 @@ import java.util.List;
 
 /**
  * Controller for the Recipe Manager use case.
+ * Also provides USDA food search functionality.
  */
 public class RecipeManagerController {
 
     private final RecipeManagerInputBoundary interactor;
+    private final UsdaFoodDataAccessObject foodDataAccess;
 
     public RecipeManagerController(RecipeManagerInputBoundary interactor) {
         this.interactor = interactor;
+
+        String apiKey = System.getenv("USDA_API_KEY");
+
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                    "USDA_API_KEY environment variable is missing."
+            );
+        }
+
+        this.foodDataAccess = new UsdaFoodDataAccessObject(apiKey);
+    }
+
+    /**
+     * Searches USDA FoodData Central for ingredients.
+     */
+    public List<Ingredient> searchFoods(String query) {
+        if (query == null || query.isBlank()) {
+            throw new IllegalArgumentException("Enter a food to search for.");
+        }
+
+        return foodDataAccess.searchFoods(query);
+    }
+
+    /**
+     * Retrieves the complete nutritional information for a USDA food.
+     */
+    public Ingredient selectFood(String fdcId) {
+        if (fdcId == null || fdcId.isBlank()) {
+            throw new IllegalArgumentException("Select a valid food.");
+        }
+
+        Ingredient ingredient = foodDataAccess.getFoodById(fdcId);
+
+        if (ingredient == null) {
+            throw new IllegalArgumentException(
+                    "Could not retrieve the selected food."
+            );
+        }
+
+        return ingredient;
     }
 
     public void addRecipe(Recipe recipe) {

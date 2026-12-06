@@ -17,43 +17,37 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * View for creating, editing, and managing recipes.
- */
-public class RecipeManagerView extends JPanel implements PropertyChangeListener {
+public class RecipeManagerView extends JPanel
+        implements PropertyChangeListener {
 
     private final RecipeManagerController controller;
     private final RecipeManagerViewModel viewModel;
 
-    // Saved recipes
     private final DefaultListModel<Recipe> recipeListModel;
     private final JList<Recipe> recipeList;
 
-    // Shared recipe fields (creation and editing)
     private final JTextField createNameField;
     private final JTextField createServingSizeField;
     private final JTextArea instructionsArea;
 
-    // Ingredient fields
-    private final JTextField ingredientNameField;
-    private final JTextField caloriesField;
-    private final JTextField proteinField;
-    private final JTextField carbsField;
-    private final JTextField fatField;
+    // USDA search components
+    private final JTextField foodSearchField;
+    private final JComboBox<Ingredient> searchResultsSelector;
     private final JTextField quantityField;
+    private Ingredient selectedFood;
 
+    // Ingredients already in the recipe
     private final JComboBox<Ingredient> ingredientSelector;
 
     // Ingredients temporarily stored while creating a recipe
     private final List<Ingredient> draftIngredients;
     private final List<Double> draftQuantities;
 
-    // Information labels
     private final JLabel messageLabel;
     private final JLabel nutritionLabel;
     private final JLabel servingSizeLabel;
+    private final JLabel selectedFoodLabel;
 
-    // View state
     private boolean updatingRecipeList = false;
     private boolean editMode = false;
 
@@ -71,21 +65,20 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         createServingSizeField = new JTextField(5);
         instructionsArea = new JTextArea(5, 20);
 
-        ingredientNameField = new JTextField(12);
-        caloriesField = new JTextField(6);
-        proteinField = new JTextField(6);
-        carbsField = new JTextField(6);
-        fatField = new JTextField(6);
+        foodSearchField = new JTextField(15);
+        searchResultsSelector = new JComboBox<>();
         quantityField = new JTextField(6);
-
         ingredientSelector = new JComboBox<>();
 
         draftIngredients = new ArrayList<>();
         draftQuantities = new ArrayList<>();
 
         messageLabel = new JLabel("Welcome to Recipe Manager.");
-        nutritionLabel = new JLabel("Nutrition information will appear here.");
+        nutritionLabel = new JLabel(
+                "Nutrition information will appear here."
+        );
         servingSizeLabel = new JLabel("Serving size: ");
+        selectedFoodLabel = new JLabel("No food selected.");
 
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -93,15 +86,10 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         buildView();
 
         viewModel.addPropertyChangeListener(this);
-
         controller.getSavedRecipes();
     }
 
-    /**
-     * Builds the main application layout.
-     */
     private void buildView() {
-
         JLabel title = new JLabel(
                 "Recipe Creator and Nutrition Tracker",
                 SwingConstants.CENTER
@@ -110,12 +98,16 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         title.setFont(new Font("Arial", Font.BOLD, 22));
         add(title, BorderLayout.NORTH);
 
-        JPanel mainPanel = new JPanel(new GridLayout(1, 2, 10, 10));
+        JPanel mainPanel = new JPanel(
+                new GridLayout(1, 2, 10, 10)
+        );
 
         mainPanel.add(buildRecipeListPanel());
 
         JPanel rightPanel = new JPanel();
-        rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS));
+        rightPanel.setLayout(
+                new BoxLayout(rightPanel, BoxLayout.Y_AXIS)
+        );
 
         rightPanel.add(buildRecipeForm());
         rightPanel.add(buildNutritionPanel());
@@ -126,34 +118,44 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         add(messageLabel, BorderLayout.SOUTH);
     }
 
-    /**
-     * Builds the saved recipe list and its buttons.
-     */
     private JPanel buildRecipeListPanel() {
-
         JPanel panel = new JPanel(new BorderLayout(5, 5));
-        panel.setBorder(BorderFactory.createTitledBorder("Saved Recipes"));
+        panel.setBorder(
+                BorderFactory.createTitledBorder("Saved Recipes")
+        );
 
-        recipeList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        recipeList.setSelectionMode(
+                ListSelectionModel.SINGLE_SELECTION
+        );
 
-        recipeList.setCellRenderer((list, recipe, index, selected, focused) -> {
-            JLabel label = new JLabel(recipe.getName());
-            label.setOpaque(true);
-            label.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        recipeList.setCellRenderer(
+                (list, recipe, index, selected, focused) -> {
+                    JLabel label = new JLabel(recipe.getName());
+                    label.setOpaque(true);
+                    label.setBorder(
+                            BorderFactory.createEmptyBorder(5, 5, 5, 5)
+                    );
 
-            if (selected) {
-                label.setBackground(list.getSelectionBackground());
-                label.setForeground(list.getSelectionForeground());
-            } else {
-                label.setBackground(list.getBackground());
-                label.setForeground(list.getForeground());
-            }
+                    if (selected) {
+                        label.setBackground(
+                                list.getSelectionBackground()
+                        );
+                        label.setForeground(
+                                list.getSelectionForeground()
+                        );
+                    } else {
+                        label.setBackground(list.getBackground());
+                        label.setForeground(list.getForeground());
+                    }
 
-            return label;
-        });
+                    return label;
+                }
+        );
 
         recipeList.addListSelectionListener(event -> {
-            if (!event.getValueIsAdjusting() && !updatingRecipeList) {
+            if (!event.getValueIsAdjusting()
+                    && !updatingRecipeList) {
+
                 Recipe selected = recipeList.getSelectedValue();
 
                 if (selected != null) {
@@ -175,7 +177,9 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         copyButton.addActionListener(event -> copyRecipe());
         deleteButton.addActionListener(event -> deleteRecipe());
         editButton.addActionListener(event -> beginEditRecipe());
-        refreshButton.addActionListener(event -> controller.getSavedRecipes());
+        refreshButton.addActionListener(
+                event -> controller.getSavedRecipes()
+        );
 
         buttons.add(copyButton);
         buttons.add(deleteButton);
@@ -187,16 +191,18 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         return panel;
     }
 
-    /**
-     * Builds the shared recipe creation and editing form.
-     */
     private JPanel buildRecipeForm() {
-
         JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBorder(BorderFactory.createTitledBorder("Recipe Details"));
+        panel.setLayout(
+                new BoxLayout(panel, BoxLayout.Y_AXIS)
+        );
+        panel.setBorder(
+                BorderFactory.createTitledBorder("Recipe Details")
+        );
 
-        JPanel recipeFields = new JPanel(new GridLayout(0, 2, 5, 5));
+        JPanel recipeFields = new JPanel(
+                new GridLayout(0, 2, 5, 5)
+        );
 
         recipeFields.add(new JLabel("Recipe name:"));
         recipeFields.add(createNameField);
@@ -211,47 +217,23 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
 
         JPanel instructionsPanel = new JPanel(new BorderLayout());
         instructionsPanel.setBorder(
-                BorderFactory.createTitledBorder("Instructions (one per line)")
+                BorderFactory.createTitledBorder(
+                        "Instructions (one per line)"
+                )
         );
-        instructionsPanel.add(new JScrollPane(instructionsArea), BorderLayout.CENTER);
+
+        instructionsPanel.add(
+                new JScrollPane(instructionsArea),
+                BorderLayout.CENTER
+        );
 
         panel.add(instructionsPanel);
 
-        JPanel ingredientFields = new JPanel(new GridLayout(0, 2, 5, 5));
-        ingredientFields.setBorder(
-                BorderFactory.createTitledBorder("Ingredient Details")
-        );
-
-        ingredientFields.add(new JLabel("Ingredient name:"));
-        ingredientFields.add(ingredientNameField);
-
-        ingredientFields.add(new JLabel("Calories per 100g:"));
-        ingredientFields.add(caloriesField);
-
-        ingredientFields.add(new JLabel("Protein per 100g:"));
-        ingredientFields.add(proteinField);
-
-        ingredientFields.add(new JLabel("Carbs per 100g:"));
-        ingredientFields.add(carbsField);
-
-        ingredientFields.add(new JLabel("Fat per 100g:"));
-        ingredientFields.add(fatField);
-
-        ingredientFields.add(new JLabel("Quantity (grams):"));
-        ingredientFields.add(quantityField);
-
-        panel.add(ingredientFields);
-
-        JButton addIngredientButton = new JButton("Add Ingredient");
-        addIngredientButton.addActionListener(event -> addIngredient());
-
-        panel.add(addIngredientButton);
+        panel.add(buildFoodSearchPanel());
 
         panel.add(new JLabel("Ingredients in this recipe:"));
         panel.add(ingredientSelector);
-        JPanel ingredientButtons = createIngredientButtons();
-
-        panel.add(ingredientButtons);
+        panel.add(createIngredientButtons());
 
         JButton saveButton = new JButton("Save Recipe");
         saveButton.addActionListener(event -> saveRecipe());
@@ -263,11 +245,103 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         return panel;
     }
 
-    private JPanel createIngredientButtons() {
-        JPanel ingredientButtons = new JPanel(new GridLayout(1, 2, 5, 5));
+    /**
+     * Builds the USDA food search interface.
+     */
+    private JPanel buildFoodSearchPanel() {
+        JPanel panel = new JPanel();
+        panel.setLayout(
+                new BoxLayout(panel, BoxLayout.Y_AXIS)
+        );
+        panel.setBorder(
+                BorderFactory.createTitledBorder("USDA Food Search")
+        );
 
-        JButton removeIngredientButton = new JButton("Remove Ingredient");
-        JButton updateQuantityButton = new JButton("Update Quantity");
+        JPanel searchPanel = new JPanel(new BorderLayout(5, 5));
+
+        searchPanel.add(
+                new JLabel("Search food:"),
+                BorderLayout.WEST
+        );
+        searchPanel.add(foodSearchField, BorderLayout.CENTER);
+
+        JButton searchButton = new JButton("Search");
+        searchButton.addActionListener(event -> searchFoods());
+
+        searchPanel.add(searchButton, BorderLayout.EAST);
+
+        panel.add(searchPanel);
+
+        panel.add(new JLabel("Search results:"));
+
+        searchResultsSelector.setRenderer(
+                (list, ingredient, index, selected, focused) -> {
+                    JLabel label = new JLabel(
+                            ingredient == null
+                                    ? ""
+                                    : ingredient.getName()
+                    );
+
+                    label.setOpaque(true);
+
+                    if (selected) {
+                        label.setBackground(
+                                list.getSelectionBackground()
+                        );
+                        label.setForeground(
+                                list.getSelectionForeground()
+                        );
+                    } else {
+                        label.setBackground(list.getBackground());
+                        label.setForeground(list.getForeground());
+                    }
+
+                    return label;
+                }
+        );
+
+        panel.add(searchResultsSelector);
+
+        JButton selectFoodButton =
+                new JButton("Select Food");
+
+        selectFoodButton.addActionListener(
+                event -> selectFood()
+        );
+
+        panel.add(selectFoodButton);
+        panel.add(selectedFoodLabel);
+
+        JPanel quantityPanel = new JPanel(
+                new FlowLayout(FlowLayout.LEFT)
+        );
+
+        quantityPanel.add(new JLabel("Quantity (grams):"));
+        quantityPanel.add(quantityField);
+
+        JButton addIngredientButton =
+                new JButton("Add Ingredient");
+
+        addIngredientButton.addActionListener(
+                event -> addIngredient()
+        );
+
+        quantityPanel.add(addIngredientButton);
+        panel.add(quantityPanel);
+
+        return panel;
+    }
+
+    private JPanel createIngredientButtons() {
+        JPanel ingredientButtons = new JPanel(
+                new GridLayout(1, 2, 5, 5)
+        );
+
+        JButton removeIngredientButton =
+                new JButton("Remove Ingredient");
+
+        JButton updateQuantityButton =
+                new JButton("Update Quantity");
 
         removeIngredientButton.addActionListener(
                 event -> removeIngredient()
@@ -279,18 +353,19 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
 
         ingredientButtons.add(removeIngredientButton);
         ingredientButtons.add(updateQuantityButton);
+
         return ingredientButtons;
     }
 
-    /**
-     * Builds the nutrition information panel.
-     */
     private JPanel buildNutritionPanel() {
-
         JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setLayout(
+                new BoxLayout(panel, BoxLayout.Y_AXIS)
+        );
         panel.setBorder(
-                BorderFactory.createTitledBorder("Nutrition Information")
+                BorderFactory.createTitledBorder(
+                        "Nutrition Information"
+                )
         );
 
         JButton totalNutritionButton =
@@ -299,8 +374,13 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         JButton perServingButton =
                 new JButton("Calculate Nutrition Per Serving");
 
-        totalNutritionButton.addActionListener(event -> getRecipeNutrition());
-        perServingButton.addActionListener(event -> getNutritionPerServing());
+        totalNutritionButton.addActionListener(
+                event -> getRecipeNutrition()
+        );
+
+        perServingButton.addActionListener(
+                event -> getNutritionPerServing()
+        );
 
         panel.add(totalNutritionButton);
         panel.add(perServingButton);
@@ -311,28 +391,94 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
     }
 
     /**
-     * Enables or disables the shared recipe form.
+     * Searches USDA FoodData Central.
      */
-    private void setRecipeFormEnabled(boolean enabled) {
+    private void searchFoods() {
+        String query = foodSearchField.getText().trim();
 
+        if (query.isEmpty()) {
+            showError("Enter a food name to search.");
+            return;
+        }
+
+        try {
+            List<Ingredient> results =
+                    controller.searchFoods(query);
+
+            searchResultsSelector.removeAllItems();
+            selectedFood = null;
+            selectedFoodLabel.setText("No food selected.");
+
+            for (Ingredient ingredient : results) {
+                searchResultsSelector.addItem(ingredient);
+            }
+
+            if (results.isEmpty()) {
+                messageLabel.setText(
+                        "No matching foods were found."
+                );
+            } else {
+                messageLabel.setText(
+                        results.size() + " food results found."
+                );
+            }
+
+        } catch (RuntimeException exception) {
+            showError(
+                    exception.getMessage() == null
+                            ? "Could not search USDA foods."
+                            : exception.getMessage()
+            );
+        }
+    }
+
+    /**
+     * Retrieves the complete nutrition information for the selected food.
+     */
+    private void selectFood() {
+        Ingredient searchResult =
+                (Ingredient) searchResultsSelector.getSelectedItem();
+
+        if (searchResult == null) {
+            showError("Select a food from the search results.");
+            return;
+        }
+
+        try {
+            selectedFood = controller.selectFood(
+                    searchResult.getFdcId()
+            );
+
+            selectedFoodLabel.setText(
+                    "Selected: " + selectedFood.getName()
+            );
+
+            messageLabel.setText(
+                    "Food selected. Enter its quantity in grams."
+            );
+
+        } catch (RuntimeException exception) {
+            showError(
+                    exception.getMessage() == null
+                            ? "Could not retrieve food information."
+                            : exception.getMessage()
+            );
+        }
+    }
+
+    private void setRecipeFormEnabled(boolean enabled) {
         createNameField.setEnabled(enabled);
         createServingSizeField.setEnabled(enabled);
         instructionsArea.setEnabled(enabled);
 
-        ingredientNameField.setEnabled(enabled);
-        caloriesField.setEnabled(enabled);
-        proteinField.setEnabled(enabled);
-        carbsField.setEnabled(enabled);
-        fatField.setEnabled(enabled);
+        foodSearchField.setEnabled(enabled);
+        searchResultsSelector.setEnabled(enabled);
         quantityField.setEnabled(enabled);
     }
 
-    /**
-     * Displays a selected recipe in the shared form.
-     */
     private void populateRecipeForm(Recipe recipe) {
-
         createNameField.setText(recipe.getName());
+
         createServingSizeField.setText(
                 String.valueOf(recipe.getServingSize())
         );
@@ -342,21 +488,18 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         );
 
         setRecipeFormEnabled(editMode);
-
         updateIngredientSelector(recipe);
 
         servingSizeLabel.setText(
                 "Serving size: " + recipe.getServingSize()
         );
 
-        messageLabel.setText("Selected recipe: " + recipe.getName());
+        messageLabel.setText(
+                "Selected recipe: " + recipe.getName()
+        );
     }
 
-    /**
-     * Enters edit mode for the selected recipe.
-     */
     private void beginEditRecipe() {
-
         Recipe recipe = getSelectedRecipe();
 
         if (recipe == null) {
@@ -372,13 +515,10 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         );
     }
 
-    /**
-     * Creates a new recipe or updates the selected recipe.
-     */
     private void saveRecipe() {
-
         String name = createNameField.getText().trim();
-        String servingInput = createServingSizeField.getText().trim();
+        String servingInput =
+                createServingSizeField.getText().trim();
 
         if (name.isEmpty()) {
             showError("Please enter a recipe name.");
@@ -388,12 +528,16 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         try {
             int servingSize = Integer.parseInt(servingInput);
 
+            if (servingSize <= 0) {
+                showError("Serving size must be greater than zero.");
+                return;
+            }
+
             List<String> instructions = Arrays.asList(
                     instructionsArea.getText().split("\\R")
             );
 
             if (editMode) {
-
                 Recipe selected = getSelectedRecipe();
 
                 if (selected == null) {
@@ -414,10 +558,11 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
                 editMode = false;
                 setRecipeFormEnabled(false);
 
-                messageLabel.setText("Recipe changes saved successfully!");
+                messageLabel.setText(
+                        "Recipe changes saved successfully!"
+                );
 
             } else {
-
                 Recipe recipe = new Recipe(name, servingSize);
                 recipe.editInstructions(instructions);
 
@@ -429,46 +574,44 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
                 }
 
                 controller.addRecipe(recipe);
-
                 clearCreateForm();
 
-                messageLabel.setText("Recipe saved successfully!");
+                messageLabel.setText(
+                        "Recipe saved successfully!"
+                );
             }
 
+            controller.getSavedRecipes();
+
         } catch (NumberFormatException exception) {
-            showError("Please enter a valid numerical serving size.");
+            showError(
+                    "Please enter a valid numerical serving size."
+            );
         } catch (IllegalArgumentException exception) {
             showError(exception.getMessage());
         }
     }
 
     /**
-     * Adds an ingredient to a new recipe or selected existing recipe.
+     * Adds the selected USDA ingredient to the recipe.
      */
     private void addIngredient() {
+        if (selectedFood == null) {
+            showError("Search for and select a USDA food first.");
+            return;
+        }
 
         try {
-            String name = ingredientNameField.getText().trim();
+            double quantity = Double.parseDouble(
+                    quantityField.getText().trim()
+            );
 
-            if (name.isEmpty()) {
-                showError("Enter an ingredient name.");
+            if (quantity <= 0) {
+                showError("Quantity must be greater than zero.");
                 return;
             }
 
-            double calories = Double.parseDouble(caloriesField.getText().trim());
-            double protein = Double.parseDouble(proteinField.getText().trim());
-            double carbs = Double.parseDouble(carbsField.getText().trim());
-            double fat = Double.parseDouble(fatField.getText().trim());
-            double quantity = Double.parseDouble(quantityField.getText().trim());
-
-            NutritionInfo nutrition = new NutritionInfo(
-                    calories, protein, carbs, fat
-            );
-
-            Ingredient ingredient = new Ingredient(name, "MANUAL", nutrition);
-
             if (editMode) {
-
                 Recipe selected = getSelectedRecipe();
 
                 if (selected == null) {
@@ -477,58 +620,53 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
 
                 controller.addIngredient(
                         selected.getRecipeId(),
-                        ingredient,
+                        selectedFood,
                         quantity
                 );
 
-                messageLabel.setText("Ingredient added to saved recipe.");
+                messageLabel.setText(
+                        "USDA ingredient added to saved recipe."
+                );
 
             } else {
-
-                Recipe validationRecipe = new Recipe("Temporary Recipe", 1);
-                validationRecipe.addIngredient(ingredient, quantity);
-
-                draftIngredients.add(ingredient);
+                draftIngredients.add(selectedFood);
                 draftQuantities.add(quantity);
 
-                ingredientSelector.addItem(ingredient);
+                ingredientSelector.addItem(selectedFood);
 
                 messageLabel.setText(
                         "Ingredient added. It will be saved with the recipe."
                 );
             }
 
-            clearIngredientFields();
+            selectedFood = null;
+            selectedFoodLabel.setText("No food selected.");
+            quantityField.setText("");
+
+            if (editMode) {
+                controller.findRecipe(
+                        getSelectedRecipe().getRecipeId()
+                );
+            }
 
         } catch (NumberFormatException exception) {
-            showError("Enter valid numbers for nutrition and quantity.");
+            showError("Enter a valid ingredient quantity.");
         } catch (IllegalArgumentException exception) {
             showError(exception.getMessage());
         }
     }
 
-    /**
-     * Clears the ingredient entry fields.
-     */
-    private void clearIngredientFields() {
-        ingredientNameField.setText("");
-        caloriesField.setText("");
-        proteinField.setText("");
-        carbsField.setText("");
-        fatField.setText("");
-        quantityField.setText("");
-    }
-
-    /**
-     * Clears the form after creating a new recipe.
-     */
     private void clearCreateForm() {
-
         createNameField.setText("");
         createServingSizeField.setText("");
         instructionsArea.setText("");
 
-        clearIngredientFields();
+        foodSearchField.setText("");
+        searchResultsSelector.removeAllItems();
+
+        quantityField.setText("");
+        selectedFood = null;
+        selectedFoodLabel.setText("No food selected.");
 
         draftIngredients.clear();
         draftQuantities.clear();
@@ -539,9 +677,6 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         setRecipeFormEnabled(true);
     }
 
-    /**
-     * Copies the selected recipe.
-     */
     private void copyRecipe() {
         Recipe recipe = getSelectedRecipe();
 
@@ -550,9 +685,7 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         }
     }
 
-
     private void deleteRecipe() {
-
         Recipe recipe = getSelectedRecipe();
 
         if (recipe == null) {
@@ -561,7 +694,8 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
 
         int choice = JOptionPane.showConfirmDialog(
                 this,
-                "Are you sure you want to delete " + recipe.getName() + "?",
+                "Are you sure you want to delete "
+                        + recipe.getName() + "?",
                 "Delete Recipe",
                 JOptionPane.YES_NO_OPTION
         );
@@ -572,14 +706,16 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         }
     }
 
-
     private void removeIngredient() {
         if (!editMode) {
-            showError("Click Edit Recipe before removing ingredients.");
+            showError(
+                    "Click Edit Recipe before removing ingredients."
+            );
             return;
         }
 
         Recipe recipe = getSelectedRecipe();
+
         if (recipe == null) {
             return;
         }
@@ -600,20 +736,25 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         );
 
         if (confirmation == JOptionPane.YES_OPTION) {
-            controller.removeIngredient(recipe.getRecipeId(), ingredient);
+            controller.removeIngredient(
+                    recipe.getRecipeId(),
+                    ingredient
+            );
+
+            controller.findRecipe(recipe.getRecipeId());
         }
     }
 
-    /**
-     * Updates the quantity of an ingredient.
-     */
     private void editIngredientQuantity() {
         if (!editMode) {
-            showError("Click Edit Recipe before updating ingredient quantities.");
+            showError(
+                    "Click Edit Recipe before updating ingredient quantities."
+            );
             return;
         }
 
         Recipe recipe = getSelectedRecipe();
+
         if (recipe == null) {
             return;
         }
@@ -627,7 +768,9 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         }
 
         try {
-            double newQuantity = Double.parseDouble(quantityField.getText());
+            double newQuantity = Double.parseDouble(
+                    quantityField.getText().trim()
+            );
 
             if (newQuantity <= 0) {
                 showError("Quantity must be greater than zero.");
@@ -640,16 +783,14 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
                     newQuantity
             );
 
-        } catch (NumberFormatException e) {
+            controller.findRecipe(recipe.getRecipeId());
+
+        } catch (NumberFormatException exception) {
             showError("Please enter a valid quantity.");
         }
     }
 
-    /**
-     * Displays the selected recipe's total nutrition.
-     */
     private void getRecipeNutrition() {
-
         Recipe recipe = getSelectedRecipe();
 
         if (recipe != null) {
@@ -657,11 +798,7 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         }
     }
 
-    /**
-     * Displays the selected recipe's nutrition per serving.
-     */
     private void getNutritionPerServing() {
-
         Recipe recipe = getSelectedRecipe();
 
         if (recipe != null) {
@@ -669,11 +806,7 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         }
     }
 
-    /**
-     * Returns the currently selected recipe.
-     */
     private Recipe getSelectedRecipe() {
-
         Recipe recipe = recipeList.getSelectedValue();
 
         if (recipe == null) {
@@ -683,50 +816,48 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         return recipe;
     }
 
-    /**
-     * Updates the ingredient dropdown.
-     */
     private void updateIngredientSelector(Recipe recipe) {
-
         ingredientSelector.removeAllItems();
 
         for (Ingredient ingredient : recipe.getIngredients()) {
             ingredientSelector.addItem(ingredient);
         }
 
-        ingredientSelector.setRenderer((list, ingredient, index, selected, focused) -> {
+        ingredientSelector.setRenderer(
+                (list, ingredient, index, selected, focused) -> {
+                    JLabel label = new JLabel(
+                            ingredient == null
+                                    ? ""
+                                    : ingredient.getName()
+                    );
 
-            JLabel label = new JLabel(ingredient.getName());
-            label.setOpaque(true);
+                    label.setOpaque(true);
 
-            if (selected) {
-                label.setBackground(list.getSelectionBackground());
-                label.setForeground(list.getSelectionForeground());
-            } else {
-                label.setBackground(list.getBackground());
-                label.setForeground(list.getForeground());
-            }
+                    if (selected) {
+                        label.setBackground(
+                                list.getSelectionBackground()
+                        );
+                        label.setForeground(
+                                list.getSelectionForeground()
+                        );
+                    } else {
+                        label.setBackground(list.getBackground());
+                        label.setForeground(list.getForeground());
+                    }
 
-            return label;
-        });
+                    return label;
+                }
+        );
     }
 
-    /**
-     * Updates the view when the ViewModel changes.
-     */
     @Override
     public void propertyChange(PropertyChangeEvent event) {
-
         if ("state".equals(event.getPropertyName())) {
             SwingUtilities.invokeLater(this::refreshView);
         }
     }
 
-    /**
-     * Refreshes the saved recipe list without losing the selection.
-     */
     private void refreshView() {
-
         RecipeManagerState state = viewModel.getState();
 
         String selectedId = null;
@@ -752,7 +883,6 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
 
             if (selectedId != null) {
                 for (int i = 0; i < recipeListModel.size(); i++) {
-
                     Recipe recipe = recipeListModel.getElementAt(i);
 
                     if (recipe.getRecipeId().equals(selectedId)) {
@@ -780,16 +910,12 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         }
     }
 
-    /**
-     * Displays nutrition information.
-     */
     private void displayNutrition(NutritionInfo nutrition) {
-
         nutritionLabel.setText(String.format(
-                "<html>Calories: %.2f kcal<br>" +
-                        "Protein: %.2f g<br>" +
-                        "Carbohydrates: %.2f g<br>" +
-                        "Fat: %.2f g</html>",
+                "<html>Calories: %.2f kcal<br>"
+                        + "Protein: %.2f g<br>"
+                        + "Carbohydrates: %.2f g<br>"
+                        + "Fat: %.2f g</html>",
                 nutrition.getCalories(),
                 nutrition.getProtein(),
                 nutrition.getCarbs(),
@@ -797,11 +923,7 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         ));
     }
 
-    /**
-     * Displays an error dialog.
-     */
     private void showError(String message) {
-
         JOptionPane.showMessageDialog(
                 this,
                 message,
