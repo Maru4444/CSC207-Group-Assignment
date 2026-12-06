@@ -8,6 +8,7 @@ import entity.NutritionGoals;
 public class LowCarbWarningStrategy implements GoalWarningStrategy {
   private static final double MIN_SAFE_CALORIES = 1200.0;
   private static final double MAX_KETO_CARBS = 50.0;
+  private static final double MIN_KETO_FATS = 50.0;
 
   @Override
   public String evaluateWarning(NutritionGoals goals) {
@@ -16,6 +17,9 @@ public class LowCarbWarningStrategy implements GoalWarningStrategy {
     }
     if (goals.getTargetCarbs() > MAX_KETO_CARBS) {
       return "Warning: Low-carb / Keto mode recommends 50g or less of daily carbs.";
+    }
+    if (goals.getTargetFat() >= 0 && goals.getTargetFat() < MIN_KETO_FATS) {
+      return "Low-carb / Keto mode recommends 50g or more of daily fats.";
     }
     return null;
   }
