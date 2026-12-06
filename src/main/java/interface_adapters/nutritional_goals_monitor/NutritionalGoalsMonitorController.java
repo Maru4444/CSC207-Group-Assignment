@@ -1,11 +1,6 @@
 package interface_adapters.nutritional_goals_monitor;
 
-import use_case.nutritional_goals_monitor.GoalWarningStrategy;
-import use_case.nutritional_goals_monitor.HighProteinWarningStrategy;
-import use_case.nutritional_goals_monitor.LowCarbWarningStrategy;
-import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorInputBoundary;
-import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorInputData;
-import use_case.nutritional_goals_monitor.StandardHealthWarningStrategy;
+import use_case.nutritional_goals_monitor.*;
 
 /**
  * Controller for the Nutritional Goals Monitor Use Case.
@@ -43,6 +38,13 @@ public class NutritionalGoalsMonitorController {
       } else {
         strategy = new StandardHealthWarningStrategy();
       }
+      if ("High-Protein + Keto".equals(mode)) {
+        strategy = new CombinedWarningDecorator(
+            new HighProteinWarningStrategy(),
+            new LowCarbWarningStrategy()
+        );
+      }
+
 
 
       NutritionalGoalsMonitorInputData inputData = new NutritionalGoalsMonitorInputData(
