@@ -1,6 +1,5 @@
 package use_case.nutritional_goals_monitor;
 
-import data_access.InMemoryGoalsDataAccessObject;
 import entity.NutritionGoals;
 import org.junit.jupiter.api.Test;
 

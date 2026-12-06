@@ -1,8 +1,7 @@
-package data_access;
+package use_case.nutritional_goals_monitor;
 
 import entity.NutritionGoals;
 import entity.NutritionInfo;
-import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorDataAccessInterface;
 
 import java.util.HashMap;
 import java.util.Map;
