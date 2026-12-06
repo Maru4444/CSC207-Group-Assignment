@@ -31,6 +31,7 @@ public class FileGoalsDataAccessObject implements NutritionalGoalsMonitorDataAcc
         Files.createDirectories(goalsFilePath.getParent());
       }
       JSONObject root = readRootObject();
+      NutritionInfo consumed = getTodayConsumed(username);
 
       JSONObject userGoals = new JSONObject();
       userGoals.put("calories", goals.getTargetCalories());
@@ -38,6 +39,13 @@ public class FileGoalsDataAccessObject implements NutritionalGoalsMonitorDataAcc
       userGoals.put("carbs", goals.getTargetCarbs());
       userGoals.put("fat", goals.getTargetFat());
 
+      JSONObject remaining = new JSONObject();
+      remaining.put("calories", goals.getTargetCalories() - consumed.getCalories());
+      remaining.put("protein", goals.getTargetProtein() - consumed.getProtein());
+      remaining.put("carbs", goals.getTargetCarbs() - consumed.getCarbs());
+      remaining.put("fat", goals.getTargetFat() - consumed.getFat());
+
+      userGoals.put("remaining", remaining);
       root.put(username, userGoals);
       Files.writeString(goalsFilePath, root.toString(2));
     } catch (IOException e) {

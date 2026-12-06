@@ -18,7 +18,7 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
   private final JTextField carbsField = new JTextField(8);
   private final JTextField fatField = new JTextField(8);
   private final JComboBox<String> modeSelector =
-      new JComboBox<>(new String[]{"Standard Health", "High-Protein", "Low-Carb / Keto"});
+      new JComboBox<>(new String[]{"Standard Health", "High-Protein", "Low-Carb / Keto", "High-Protein + Keto"});
 
   private final JLabel caloriesSummary = new JLabel("Calories: 0 / 0 kcal (Remaining: 0)");
   private final JLabel proteinSummary = new JLabel("Protein: 0 / 0 g (Remaining: 0)");
