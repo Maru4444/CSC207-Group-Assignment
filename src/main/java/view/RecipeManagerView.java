@@ -36,7 +36,6 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
 
     // Ingredient fields
     private final JTextField ingredientNameField;
-    private final JTextField fdcIdField;
     private final JTextField caloriesField;
     private final JTextField proteinField;
     private final JTextField carbsField;
@@ -73,7 +72,6 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         instructionsArea = new JTextArea(5, 20);
 
         ingredientNameField = new JTextField(12);
-        fdcIdField = new JTextField(10);
         caloriesField = new JTextField(6);
         proteinField = new JTextField(6);
         carbsField = new JTextField(6);
@@ -227,9 +225,6 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         ingredientFields.add(new JLabel("Ingredient name:"));
         ingredientFields.add(ingredientNameField);
 
-        ingredientFields.add(new JLabel("USDA FDC ID:"));
-        ingredientFields.add(fdcIdField);
-
         ingredientFields.add(new JLabel("Calories per 100g:"));
         ingredientFields.add(caloriesField);
 
@@ -254,6 +249,9 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
 
         panel.add(new JLabel("Ingredients in this recipe:"));
         panel.add(ingredientSelector);
+        JPanel ingredientButtons = createIngredientButtons();
+
+        panel.add(ingredientButtons);
 
         JButton saveButton = new JButton("Save Recipe");
         saveButton.addActionListener(event -> saveRecipe());
@@ -263,6 +261,25 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         setRecipeFormEnabled(true);
 
         return panel;
+    }
+
+    private JPanel createIngredientButtons() {
+        JPanel ingredientButtons = new JPanel(new GridLayout(1, 2, 5, 5));
+
+        JButton removeIngredientButton = new JButton("Remove Ingredient");
+        JButton updateQuantityButton = new JButton("Update Quantity");
+
+        removeIngredientButton.addActionListener(
+                event -> removeIngredient()
+        );
+
+        updateQuantityButton.addActionListener(
+                event -> editIngredientQuantity()
+        );
+
+        ingredientButtons.add(removeIngredientButton);
+        ingredientButtons.add(updateQuantityButton);
+        return ingredientButtons;
     }
 
     /**
@@ -303,7 +320,6 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         instructionsArea.setEnabled(enabled);
 
         ingredientNameField.setEnabled(enabled);
-        fdcIdField.setEnabled(enabled);
         caloriesField.setEnabled(enabled);
         proteinField.setEnabled(enabled);
         carbsField.setEnabled(enabled);
@@ -433,10 +449,9 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
 
         try {
             String name = ingredientNameField.getText().trim();
-            String fdcId = fdcIdField.getText().trim();
 
-            if (name.isEmpty() || fdcId.isEmpty()) {
-                showError("Enter an ingredient name and FDC ID.");
+            if (name.isEmpty()) {
+                showError("Enter an ingredient name.");
                 return;
             }
 
@@ -450,7 +465,7 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
                     calories, protein, carbs, fat
             );
 
-            Ingredient ingredient = new Ingredient(name, fdcId, nutrition);
+            Ingredient ingredient = new Ingredient(name, "MANUAL", nutrition);
 
             if (editMode) {
 
@@ -497,7 +512,6 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
      */
     private void clearIngredientFields() {
         ingredientNameField.setText("");
-        fdcIdField.setText("");
         caloriesField.setText("");
         proteinField.setText("");
         carbsField.setText("");
@@ -536,9 +550,7 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         }
     }
 
-    /**
-     * Deletes the selected recipe.
-     */
+
     private void deleteRecipe() {
 
         Recipe recipe = getSelectedRecipe();
@@ -560,53 +572,76 @@ public class RecipeManagerView extends JPanel implements PropertyChangeListener 
         }
     }
 
-    /**
-     * Removes an ingredient from the selected recipe.
-     */
+
     private void removeIngredient() {
-
-        Recipe recipe = getSelectedRecipe();
-        Ingredient ingredient =
-                (Ingredient) ingredientSelector.getSelectedItem();
-
-        if (recipe == null || ingredient == null) {
-            showError("Select a recipe and ingredient first.");
+        if (!editMode) {
+            showError("Click Edit Recipe before removing ingredients.");
             return;
         }
 
-        controller.removeIngredient(
-                recipe.getRecipeId(),
-                ingredient
+        Recipe recipe = getSelectedRecipe();
+        if (recipe == null) {
+            return;
+        }
+
+        Ingredient ingredient =
+                (Ingredient) ingredientSelector.getSelectedItem();
+
+        if (ingredient == null) {
+            showError("Please select an ingredient to remove.");
+            return;
+        }
+
+        int confirmation = JOptionPane.showConfirmDialog(
+                this,
+                "Remove " + ingredient.getName() + " from this recipe?",
+                "Confirm Removal",
+                JOptionPane.YES_NO_OPTION
         );
+
+        if (confirmation == JOptionPane.YES_OPTION) {
+            controller.removeIngredient(recipe.getRecipeId(), ingredient);
+        }
     }
 
     /**
      * Updates the quantity of an ingredient.
      */
     private void editIngredientQuantity() {
+        if (!editMode) {
+            showError("Click Edit Recipe before updating ingredient quantities.");
+            return;
+        }
 
         Recipe recipe = getSelectedRecipe();
+        if (recipe == null) {
+            return;
+        }
+
         Ingredient ingredient =
                 (Ingredient) ingredientSelector.getSelectedItem();
 
-        if (recipe == null || ingredient == null) {
-            showError("Select a recipe and ingredient first.");
+        if (ingredient == null) {
+            showError("Please select an ingredient.");
             return;
         }
 
         try {
-            double quantity = Double.parseDouble(
-                    quantityField.getText().trim()
-            );
+            double newQuantity = Double.parseDouble(quantityField.getText());
+
+            if (newQuantity <= 0) {
+                showError("Quantity must be greater than zero.");
+                return;
+            }
 
             controller.editIngredientQuantity(
                     recipe.getRecipeId(),
                     ingredient,
-                    quantity
+                    newQuantity
             );
 
-        } catch (NumberFormatException exception) {
-            showError("Enter a valid ingredient quantity.");
+        } catch (NumberFormatException e) {
+            showError("Please enter a valid quantity.");
         }
     }
 

@@ -191,18 +191,14 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
         ));
     }
 
-    private void removeIngredient(
-            String recipeId,
-            Ingredient ingredient) {
-
+    private void removeIngredient(String recipeId, Ingredient ingredient) {
         Recipe recipe = findRecipeById(recipeId);
-
         recipe.removeIngredient(ingredient);
 
         presenter.present(new RecipeManagerOutputData(
                 "Ingredient successfully removed.",
                 recipe,
-                null,
+                recipeDataAccess.getAll(),
                 null
         ));
     }
@@ -210,16 +206,15 @@ public class RecipeManagerInteractor implements RecipeManagerInputBoundary {
     private void editIngredientQuantity(
             String recipeId,
             Ingredient ingredient,
-            double newQuantity) {
-
+            double newQuantity
+    ) {
         Recipe recipe = findRecipeById(recipeId);
-
         recipe.editIngredientQuantity(ingredient, newQuantity);
 
         presenter.present(new RecipeManagerOutputData(
                 "Ingredient quantity successfully updated.",
                 recipe,
-                null,
+                recipeDataAccess.getAll(),
                 null
         ));
     }
