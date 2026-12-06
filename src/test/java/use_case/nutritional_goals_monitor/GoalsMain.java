@@ -1,6 +1,5 @@
 package use_case.nutritional_goals_monitor;
 
-import data_access.InMemoryGoalsDataAccessObject;
 import interface_adapters.nutritional_goals_monitor.NutritionalGoalsMonitorController;
 import interface_adapters.nutritional_goals_monitor.NutritionalGoalsMonitorPresenter;
 import interface_adapters.nutritional_goals_monitor.NutritionalGoalsMonitorViewModel;
