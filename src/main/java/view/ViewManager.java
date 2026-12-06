@@ -19,6 +19,7 @@ public class ViewManager extends JPanel
             "Nutritional Goals Monitor";
     private static final String RECIPE_MANAGER =
             "Recipe Manager";
+    private static final String CREATE_RECIPE = "Create Recipe";
 
     private final CardLayout cardLayout;
     private final JPanel cards;
@@ -28,26 +29,22 @@ public class ViewManager extends JPanel
             ViewManagerModel viewManagerModel,
             FoodTrackerView foodTrackerView,
             NutritionalGoalsMonitorView goalsMonitorView,
-            RecipeManagerView recipeManagerView) {
+            RecipeManagerView recipeManagerView,
+            CreateRecipeView createRecipeView) {
 
         cardLayout = new CardLayout();
         cards = new JPanel(cardLayout);
         this.goalsMonitorView = goalsMonitorView;
 
-        // Register the three screens.
         cards.add(foodTrackerView, FOOD_TRACKER);
         cards.add(goalsMonitorView, GOALS_MONITOR);
         cards.add(recipeManagerView, RECIPE_MANAGER);
+        cards.add(createRecipeView, CREATE_RECIPE);
 
-        // Navigation buttons.
-        JButton foodTrackerButton =
-                new JButton(FOOD_TRACKER);
-
-        JButton goalsButton =
-                new JButton(GOALS_MONITOR);
-
-        JButton recipeButton =
-                new JButton(RECIPE_MANAGER);
+        JButton foodTrackerButton = new JButton(FOOD_TRACKER);
+        JButton goalsButton = new JButton(GOALS_MONITOR);
+        JButton recipeButton = new JButton(RECIPE_MANAGER);
+        JButton createRecipeButton = new JButton(CREATE_RECIPE);
 
         foodTrackerButton.addActionListener(e ->
                 viewManagerModel.setActiveView(FOOD_TRACKER));
@@ -58,15 +55,18 @@ public class ViewManager extends JPanel
         recipeButton.addActionListener(e ->
                 viewManagerModel.setActiveView(RECIPE_MANAGER));
 
+        createRecipeButton.addActionListener(e ->
+                viewManagerModel.setActiveView(CREATE_RECIPE));
+
         JPanel navigationPanel = new JPanel(
                 new FlowLayout(FlowLayout.CENTER));
 
         navigationPanel.add(foodTrackerButton);
         navigationPanel.add(goalsButton);
         navigationPanel.add(recipeButton);
+        navigationPanel.add(createRecipeButton);
 
         setLayout(new BorderLayout());
-
         add(navigationPanel, BorderLayout.NORTH);
         add(cards, BorderLayout.CENTER);
 
@@ -81,12 +81,10 @@ public class ViewManager extends JPanel
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         if ("activeView".equals(evt.getPropertyName())) {
-
             String activeView = (String) evt.getNewValue();
 
             cardLayout.show(cards, activeView);
 
-            // Refresh nutrition progress when opening Goals Monitor.
             if (GOALS_MONITOR.equals(activeView)) {
                 goalsMonitorView.refreshProgress();
             }

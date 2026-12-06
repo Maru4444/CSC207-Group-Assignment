@@ -1,9 +1,11 @@
 
 package app;
 
+import data_access.CreateRecipeDataAccessAdapter;
 import data_access.FileGoalsDataAccessObject;
 import data_access.InMemoryFoodTrackerDataAccessObject;
-import data_access.InMemoryRecipeManagerDataAccessObject;
+import data_access.FileRecipeManagerDataAccessObject;
+import data_access.UsdaFoodDataAccessObject;
 
 import interface_adapters.ViewManagerModel;
 
@@ -19,13 +21,19 @@ import interface_adapters.RecipeManager.RecipeManagerController;
 import interface_adapters.RecipeManager.RecipeManagerPresenter;
 import interface_adapters.RecipeManager.RecipeManagerViewModel;
 
+import interface_adapters.create_recipe.CreateRecipeController;
+import interface_adapters.create_recipe.CreateRecipePresenter;
+import interface_adapters.create_recipe.CreateRecipeViewModel;
+
 import use_case.food_tracker.FoodTrackerInteractor;
 import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorInteractor;
 import use_case.RecipeManager.RecipeManagerInteractor;
+import use_case.create_recipe.CreateRecipeInteractor;
 
 import view.FoodTrackerView;
 import view.NutritionalGoalsMonitorView;
 import view.RecipeManagerView;
+import view.CreateRecipeView;
 import view.ViewManager;
 
 import javax.swing.*;
@@ -45,8 +53,8 @@ public class AppBuilder {
                     foodTrackerDataAccessObject
             );
 
-    private final InMemoryRecipeManagerDataAccessObject recipeManagerDataAccessObject =
-            new InMemoryRecipeManagerDataAccessObject();
+    private final FileRecipeManagerDataAccessObject recipeManagerDataAccessObject =
+            new FileRecipeManagerDataAccessObject("data/recipes.json");
 
     // Food Tracker
     private FoodTrackerView foodTrackerView;
@@ -59,6 +67,11 @@ public class AppBuilder {
     // Recipe Manager
     private RecipeManagerView recipeManagerView;
     private RecipeManagerViewModel recipeManagerViewModel;
+
+    // Create Recipe
+    private CreateRecipeView createRecipeView;
+    private CreateRecipeViewModel createRecipeViewModel;
+
     // ---------------- FOOD TRACKER ----------------
 
     public AppBuilder addFoodTrackerView() {
@@ -121,27 +134,70 @@ public class AppBuilder {
 
     public AppBuilder addRecipeCreatorView() {
         recipeManagerViewModel = new RecipeManagerViewModel();
+
+        createRecipeViewModel = new CreateRecipeViewModel();
+        createRecipeView = new CreateRecipeView(createRecipeViewModel);
+        createRecipeView.setUsername("default");
+
         return this;
     }
 
     public AppBuilder addRecipeCreatorUseCase() {
-        RecipeManagerPresenter presenter =
+
+        // Existing Recipe Manager
+        RecipeManagerPresenter recipePresenter =
                 new RecipeManagerPresenter(recipeManagerViewModel);
 
-        RecipeManagerInteractor interactor =
+        RecipeManagerInteractor recipeInteractor =
                 new RecipeManagerInteractor(
                         recipeManagerDataAccessObject,
-                        presenter
+                        recipePresenter
                 );
 
-        RecipeManagerController controller =
-                new RecipeManagerController(interactor);
+        RecipeManagerController recipeController =
+                new RecipeManagerController(recipeInteractor);
 
         recipeManagerView =
                 new RecipeManagerView(
-                        controller,
+                        recipeController,
                         recipeManagerViewModel
                 );
+
+        // USDA API key from the local environment variable
+        String apiKey = System.getenv("USDA_API_KEY");
+
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                    "USDA_API_KEY environment variable is missing."
+            );
+        }
+
+        // USDA food search
+        UsdaFoodDataAccessObject usdaDataAccessObject =
+                new UsdaFoodDataAccessObject(apiKey);
+
+        // Connect Create Recipe to the shared Recipe Manager storage
+        CreateRecipeDataAccessAdapter recipeAdapter =
+                new CreateRecipeDataAccessAdapter(
+                        recipeManagerDataAccessObject
+                );
+
+        CreateRecipePresenter createRecipePresenter =
+                new CreateRecipePresenter(createRecipeViewModel);
+
+        CreateRecipeInteractor createRecipeInteractor =
+                new CreateRecipeInteractor(
+                        recipeAdapter,
+                        usdaDataAccessObject,
+                        createRecipePresenter
+                );
+
+        CreateRecipeController createRecipeController =
+                new CreateRecipeController(createRecipeInteractor);
+
+        createRecipeView.setCreateRecipeController(
+                createRecipeController
+        );
 
         return this;
     }
@@ -154,7 +210,8 @@ public class AppBuilder {
                 viewManagerModel,
                 foodTrackerView,
                 nutritionalGoalsView,
-                recipeManagerView
+                recipeManagerView,
+                createRecipeView
         );
 
         JFrame application =
