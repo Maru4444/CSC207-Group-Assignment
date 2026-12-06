@@ -17,11 +17,27 @@ public class Recipe {
     private List<String> instructions;
 
     /**
-     * Creates a new Recipe.
+     * Creates a new Recipe with a randomly generated ID.
      *
      * @param name the name of the recipe
+     * @param servingSize the number of servings
      */
     public Recipe(String name, int servingSize) {
+        this(UUID.randomUUID().toString(), name, servingSize);
+    }
+
+    /**
+     * Creates a Recipe with an existing ID.
+     * Used when loading a saved recipe from a file.
+     *
+     * @param recipeId the recipe ID
+     * @param name the name of the recipe
+     * @param servingSize the number of servings
+     */
+    public Recipe(String recipeId, String name, int servingSize) {
+        if (recipeId == null || recipeId.isBlank()) {
+            throw new IllegalArgumentException("Recipe ID cannot be empty.");
+        }
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Recipe name cannot be empty.");
         }
@@ -29,7 +45,7 @@ public class Recipe {
             throw new IllegalArgumentException("Serving size must be positive.");
         }
 
-        this.recipeId = UUID.randomUUID().toString();
+        this.recipeId = recipeId;
         this.name = name;
         this.servingSize = servingSize;
         this.ingredients = new ArrayList<>();
