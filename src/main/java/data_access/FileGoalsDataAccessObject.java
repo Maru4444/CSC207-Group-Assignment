@@ -6,7 +6,6 @@ import entity.NutritionInfo;
 import org.json.JSONObject;
 import use_case.food_tracker.FoodTrackerDataAccessInterface;
 import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorDataAccessInterface;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,12 +13,19 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.List;
 
+/** Class for JSON data file persistence of nutritional goals and remaining leftover. */
 public class FileGoalsDataAccessObject implements NutritionalGoalsMonitorDataAccessInterface {
   private final Path goalsFilePath;
   private final FoodTrackerDataAccessInterface foodTrackerDataAccess;
 
-  public FileGoalsDataAccessObject(String goalsFilePath,
-                                   FoodTrackerDataAccessInterface foodTrackerDataAccess) {
+  /**
+   * Construct FileGoalsDataAccessObject.
+   *
+   * @param foodTrackerDataAccess has the foods eaten in the day
+   * @param goalsFilePath path to put files in
+   */
+  public FileGoalsDataAccessObject(
+      String goalsFilePath, FoodTrackerDataAccessInterface foodTrackerDataAccess) {
     this.goalsFilePath = Paths.get(goalsFilePath);
     this.foodTrackerDataAccess = foodTrackerDataAccess;
   }
@@ -64,8 +70,7 @@ public class FileGoalsDataAccessObject implements NutritionalGoalsMonitorDataAcc
         userGoals.getDouble("calories"),
         userGoals.getDouble("protein"),
         userGoals.getDouble("carbs"),
-        userGoals.getDouble("fat")
-    );
+        userGoals.getDouble("fat"));
   }
 
   @Override
