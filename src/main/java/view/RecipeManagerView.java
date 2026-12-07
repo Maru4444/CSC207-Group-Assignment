@@ -70,6 +70,36 @@ public class RecipeManagerView extends JPanel
         quantityField = new JTextField(6);
         ingredientSelector = new JComboBox<>();
 
+        ingredientSelector.addActionListener(event -> {
+            if (!editMode) {
+                return;
+            }
+
+            Recipe recipe = recipeList.getSelectedValue();
+
+            Ingredient selectedIngredient =
+                    (Ingredient) ingredientSelector.getSelectedItem();
+
+            if (recipe == null || selectedIngredient == null) {
+                return;
+            }
+
+            List<Ingredient> ingredients = recipe.getIngredients();
+            List<Double> quantities = recipe.getQuantities();
+
+            for (int i = 0; i < ingredients.size(); i++) {
+                if (ingredients.get(i).getFdcId().equals(
+                        selectedIngredient.getFdcId())) {
+
+                    quantityField.setText(
+                            String.valueOf(quantities.get(i))
+                    );
+
+                    break;
+                }
+            }
+        });
+
         draftIngredients = new ArrayList<>();
         draftQuantities = new ArrayList<>();
 
@@ -816,30 +846,47 @@ public class RecipeManagerView extends JPanel
         return recipe;
     }
 
+
     private void updateIngredientSelector(Recipe recipe) {
         ingredientSelector.removeAllItems();
 
-        for (Ingredient ingredient : recipe.getIngredients()) {
-            ingredientSelector.addItem(ingredient);
-        }
+        List<Ingredient> ingredients = recipe.getIngredients();
+        List<Double> quantities = recipe.getQuantities();
 
         ingredientSelector.setRenderer(
                 (list, ingredient, index, selected, focused) -> {
-                    JLabel label = new JLabel(
-                            ingredient == null
-                                    ? ""
-                                    : ingredient.getName()
-                    );
+                    JLabel label = new JLabel();
+
+                    if (ingredient != null) {
+                        int ingredientIndex = -1;
+
+                        for (int i = 0; i < ingredients.size(); i++) {
+                            if (ingredients.get(i).getFdcId().equals(
+                                    ingredient.getFdcId())) {
+                                ingredientIndex = i;
+                                break;
+                            }
+                        }
+
+                        if (ingredientIndex >= 0) {
+                            label.setText(
+                                    ingredient.getName()
+                                            + " — "
+                                            + String.format(
+                                            "%.2f g",
+                                            quantities.get(ingredientIndex)
+                                    )
+                            );
+                        } else {
+                            label.setText(ingredient.getName());
+                        }
+                    }
 
                     label.setOpaque(true);
 
                     if (selected) {
-                        label.setBackground(
-                                list.getSelectionBackground()
-                        );
-                        label.setForeground(
-                                list.getSelectionForeground()
-                        );
+                        label.setBackground(list.getSelectionBackground());
+                        label.setForeground(list.getSelectionForeground());
                     } else {
                         label.setBackground(list.getBackground());
                         label.setForeground(list.getForeground());
@@ -848,7 +895,12 @@ public class RecipeManagerView extends JPanel
                     return label;
                 }
         );
+
+        for (Ingredient ingredient : ingredients) {
+            ingredientSelector.addItem(ingredient);
+        }
     }
+
 
     @Override
     public void propertyChange(PropertyChangeEvent event) {
