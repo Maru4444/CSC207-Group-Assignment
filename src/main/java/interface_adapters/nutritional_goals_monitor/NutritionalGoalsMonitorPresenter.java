@@ -3,13 +3,16 @@ package interface_adapters.nutritional_goals_monitor;
 import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorOutputBoundary;
 import use_case.nutritional_goals_monitor.NutritionalGoalsMonitorOutputData;
 
-/**
- * The Presenter for the Nutritional Goals Monitor Case.
- */
+/** The Presenter for the Nutritional Goals Monitor Case. */
 public class NutritionalGoalsMonitorPresenter implements NutritionalGoalsMonitorOutputBoundary {
 
   private final NutritionalGoalsMonitorViewModel viewModel;
 
+  /**
+   * Construct the Presenter for the Nutritional Goals Monitor Case.
+   *
+   * @param viewModel for the nutritional goals monitor use case
+   */
   public NutritionalGoalsMonitorPresenter(NutritionalGoalsMonitorViewModel viewModel) {
     this.viewModel = viewModel;
   }

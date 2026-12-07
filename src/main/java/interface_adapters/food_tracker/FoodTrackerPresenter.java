@@ -1,53 +1,51 @@
-
 package interface_adapters.food_tracker;
 
 import use_case.food_tracker.FoodTrackerOutputBoundary;
 import use_case.food_tracker.FoodTrackerOutputData;
 
-/**
- * Presenter for the Food Tracker use case.
- */
+/** Presenter for the Food Tracker use case. */
 public class FoodTrackerPresenter implements FoodTrackerOutputBoundary {
 
-    private final FoodTrackerViewModel viewModel;
+  private final FoodTrackerViewModel viewModel;
 
-    public FoodTrackerPresenter(FoodTrackerViewModel viewModel) {
-        this.viewModel = viewModel;
-    }
+  /**
+   * Construct a Presenter for the Food Tracker use case.
+   *
+   * @param viewModel of FoodTracker
+   */
+  public FoodTrackerPresenter(FoodTrackerViewModel viewModel) {
+    this.viewModel = viewModel;
+  }
 
-    @Override
-    public void prepareSuccessView(FoodTrackerOutputData outputData) {
+  @Override
+  public void prepareSuccessView(FoodTrackerOutputData outputData) {
 
-        FoodTrackerState state = viewModel.getState();
+    FoodTrackerState state = viewModel.getState();
 
-        state.setEntries(outputData.getEntries());
+    state.setEntries(outputData.getEntries());
 
-        state.setConsumedCalories(
-                outputData.getDailyNutrition().getCalories());
+    state.setConsumedCalories(outputData.getDailyNutrition().getCalories());
 
-        state.setConsumedProtein(
-                outputData.getDailyNutrition().getProtein());
+    state.setConsumedProtein(outputData.getDailyNutrition().getProtein());
 
-        state.setConsumedCarbs(
-                outputData.getDailyNutrition().getCarbs());
+    state.setConsumedCarbs(outputData.getDailyNutrition().getCarbs());
 
-        state.setConsumedFat(
-                outputData.getDailyNutrition().getFat());
+    state.setConsumedFat(outputData.getDailyNutrition().getFat());
 
-        state.setErrorMessage(null);
+    state.setErrorMessage(null);
 
-        viewModel.setState(state);
-        viewModel.firePropertyChanged();
-    }
+    viewModel.setState(state);
+    viewModel.firePropertyChanged();
+  }
 
-    @Override
-    public void prepareFailView(String errorMessage) {
+  @Override
+  public void prepareFailView(String errorMessage) {
 
-        FoodTrackerState state = viewModel.getState();
+    FoodTrackerState state = viewModel.getState();
 
-        state.setErrorMessage(errorMessage);
+    state.setErrorMessage(errorMessage);
 
-        viewModel.setState(state);
-        viewModel.firePropertyChanged();
-    }
+    viewModel.setState(state);
+    viewModel.firePropertyChanged();
+  }
 }
