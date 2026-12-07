@@ -1,0 +1,12 @@
+{"default_user": {
+  "carbs": 250,
+  "protein": 160,
+  "fat": 70,
+  "calories": 2200,
+  "remaining": {
+    "carbs": 250,
+    "protein": 160,
+    "fat": 70,
+    "calories": 2200
+  }
+}}
