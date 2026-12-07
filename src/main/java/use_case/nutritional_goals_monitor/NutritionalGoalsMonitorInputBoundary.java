@@ -1,8 +1,6 @@
 package use_case.nutritional_goals_monitor;
 
-/**
- * Input Boundary for actions which are related to monitoring nutritional goals
- */
+/** Input Boundary for actions which are related to monitoring nutritional goals. */
 public interface NutritionalGoalsMonitorInputBoundary {
   /**
    * Saves updated nutritional goals and recalculates daily progress.

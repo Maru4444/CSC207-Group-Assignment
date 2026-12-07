@@ -2,6 +2,7 @@ package use_case.nutritional_goals_monitor;
 
 import entity.NutritionGoals;
 
+/** The High protein warning strategy. Has minimum safe calories and minimum protein suggestions. */
 public class HighProteinWarningStrategy implements GoalWarningStrategy {
 
   private static final double MIN_SAFE_CALORIES = 1500.0;

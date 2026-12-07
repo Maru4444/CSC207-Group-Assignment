@@ -3,7 +3,8 @@ package use_case.nutritional_goals_monitor;
 import entity.NutritionGoals;
 
 /**
- * Strategy enforcing low-carb / ketogenic dietary guidelines (at least 1,200 kcal and at most 50g carbs).
+ * Strategy enforcing low-carb / ketogenic dietary guidelines (at least 1,200 kcal and at most 50g
+ * carbs).
  */
 public class LowCarbWarningStrategy implements GoalWarningStrategy {
   private static final double MIN_SAFE_CALORIES = 1200.0;

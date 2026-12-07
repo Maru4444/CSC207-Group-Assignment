@@ -1,11 +1,9 @@
 package entity;
 
-/**
- * Represents the different meal categories.
- */
+/** Represents the different meal categories. */
 public enum MealType {
-    BREAKFAST,
-    LUNCH,
-    DINNER,
-    SNACK
+  BREAKFAST,
+  LUNCH,
+  DINNER,
+  SNACK
 }
