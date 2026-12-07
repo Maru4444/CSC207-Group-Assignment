@@ -80,7 +80,7 @@ class NutritionalGoalsMonitorInteractorTest {
     NutritionalGoalsMonitorOutputBoundary presenter = new NutritionalGoalsMonitorOutputBoundary() {
       @Override
       public void prepareSuccessView(NutritionalGoalsMonitorOutputData outputData) {
-        assertEquals("Warning: High-protein mode recommends at least 1,500 kcal.", outputData.getWarningMessage());
+        assertEquals("Warning: High-protein mode recommends at least 1,200 kcal.", outputData.getWarningMessage());
       }
 
       @Override
