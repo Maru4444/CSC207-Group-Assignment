@@ -9,6 +9,7 @@ import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
+/** The View for the Nutritional Goals Monitor Use Case. */
 public class NutritionalGoalsMonitorView extends JPanel implements PropertyChangeListener {
   private final NutritionalGoalsMonitorViewModel viewModel;
   private NutritionalGoalsMonitorController controller;
@@ -18,7 +19,8 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
   private final JTextField carbsField = new JTextField(8);
   private final JTextField fatField = new JTextField(8);
   private final JComboBox<String> modeSelector =
-      new JComboBox<>(new String[]{"Standard Health", "High-Protein", "Low-Carb / Keto", "High-Protein + Keto"});
+      new JComboBox<>(
+          new String[] {"Standard Health", "High-Protein", "Low-Carb", "High-Protein + Low-Carb"});
 
   private final JLabel caloriesSummary = new JLabel("Calories: 0 / 0 kcal (Remaining: 0)");
   private final JLabel proteinSummary = new JLabel("Protein: 0 / 0 g (Remaining: 0)");
@@ -26,6 +28,7 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
   private final JLabel fatSummary = new JLabel("Fat: 0 / 0 g (Remaining: 0)");
   private final JLabel errorLabel = new JLabel("");
 
+  /** Construct the View for the Nutritional Goals Monitor Use Case. */
   public NutritionalGoalsMonitorView(NutritionalGoalsMonitorViewModel viewModel) {
     this.viewModel = viewModel;
     this.viewModel.addPropertyChangeListener(this);
@@ -56,8 +59,7 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
             proteinField.getText(),
             carbsField.getText(),
             fatField.getText(),
-            (String) modeSelector.getSelectedItem()
-        );
+            (String) modeSelector.getSelectedItem());
       }
     });
 
@@ -75,6 +77,7 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
     add(progressPanel);
   }
 
+  /** Set controller for the View for the Nutritional Goals Monitor Use Case. */
   public void setController(NutritionalGoalsMonitorController controller) {
     this.controller = controller;
     this.controller.loadProgress(viewModel.getState().getUsername());
@@ -104,18 +107,35 @@ public class NutritionalGoalsMonitorView extends JPanel implements PropertyChang
     fatField.setText(String.valueOf(state.getTargetFat()));
 
     // Update progress labels
-    caloriesSummary.setText(formatLine("Calories", "kcal",
-        state.getConsumedCalories(), state.getTargetCalories(), state.getRemainingCalories()));
-    proteinSummary.setText(formatLine("Protein", "g",
-        state.getConsumedProtein(), state.getTargetProtein(), state.getRemainingProtein()));
-    carbsSummary.setText(formatLine("Carbs", "g",
-        state.getConsumedCarbs(), state.getTargetCarbs(), state.getRemainingCarbs()));
-    fatSummary.setText(formatLine("Fat", "g",
-        state.getConsumedFat(), state.getTargetFat(), state.getRemainingFat()));
+    caloriesSummary.setText(
+        formatLine(
+            "Calories",
+            "kcal",
+            state.getConsumedCalories(),
+            state.getTargetCalories(),
+            state.getRemainingCalories()));
+    proteinSummary.setText(
+        formatLine(
+            "Protein",
+            "g",
+            state.getConsumedProtein(),
+            state.getTargetProtein(),
+            state.getRemainingProtein()));
+    carbsSummary.setText(
+        formatLine(
+            "Carbs",
+            "g",
+            state.getConsumedCarbs(),
+            state.getTargetCarbs(),
+            state.getRemainingCarbs()));
+    fatSummary.setText(
+        formatLine(
+            "Fat", "g", state.getConsumedFat(), state.getTargetFat(), state.getRemainingFat()));
   }
 
-  private String formatLine(String label, String unit, double consumed, double target, double remaining) {
-    return String.format("%s: %.1f / %.1f %s (Remaining: %.1f %s)",
-        label, consumed, target, unit, remaining, unit);
+  private String formatLine(
+      String label, String unit, double consumed, double target, double remaining) {
+    return String.format(
+        "%s: %.1f / %.1f %s (Remaining: %.1f %s)", label, consumed, target, unit, remaining, unit);
   }
 }
