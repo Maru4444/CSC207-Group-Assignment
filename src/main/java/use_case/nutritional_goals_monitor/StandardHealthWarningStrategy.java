@@ -3,7 +3,8 @@ package use_case.nutritional_goals_monitor;
 import entity.NutritionGoals;
 
 /**
- * Default strategy enforcing standard minimum safe calorie (1200 kcal) and protein (30g) thresholds.
+ * Default strategy enforcing standard minimum safe calorie (1200 kcal) and protein (30g)
+ * thresholds.
  */
 public class StandardHealthWarningStrategy implements GoalWarningStrategy {
   private static final double MIN_SAFE_CALORIES = 1200.0;

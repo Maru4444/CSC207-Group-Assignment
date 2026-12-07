@@ -1,9 +1,11 @@
 package use_case.RecipeManager;
 
-/**
- * Input boundary for the Recipe Manager use case.
- */
+/** Input boundary for the Recipe Manager use case. */
 public interface RecipeManagerInputBoundary {
-
-    void execute(RecipeManagerInputData inputData);
+  /**
+   * Execute the Recipe Manager use case.
+   *
+   * @param inputData the input
+   */
+  void execute(RecipeManagerInputData inputData);
 }
